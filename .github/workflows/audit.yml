@@ -1,0 +1,43 @@
+name: Quirewise mechanical audit
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  mechanical-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch caller and base history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch reviewed policy and scanner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-audit
+          ref: bc636f5dc5b2e900236b9e4dd41a3f35ca1829bb
+          path: auditor
+          persist-credentials: false
+      - name: Compare with target and resolve downstream imports
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          base="${PR_BASE:-${BEFORE:-}}"
+          if [[ -z "$base" || "$base" == 0000000000000000000000000000000000000000 ]]; then
+            base=$(git -C candidate merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH")
+          fi
+          python3 auditor/audit.py --repo candidate --package "${package#quirewise-}" --base "$base"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mechanical-audit
+          path: reports/
+          if-no-files-found: error
