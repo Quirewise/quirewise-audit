@@ -41,3 +41,32 @@ jobs:
           name: mechanical-audit
           path: reports/
           if-no-files-found: error
+  runtime-leaks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out pinned leak harness
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-audit
+          ref: 0c8e352e11d8de477c6fd23de92f2cc79cc36882
+          path: auditor
+          persist-credentials: false
+      - name: Verify LeakSanitizer and run caller tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          python3 auditor/runtime.py --candidate candidate --package "${package#quirewise-}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-leaks
+          path: leak-results/
+          if-no-files-found: error
+          retention-days: 14
