@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quirewise/quirewise-audit
-          ref: bc636f5dc5b2e900236b9e4dd41a3f35ca1829bb
+          ref: 1f6bd637fcbd9762b2a0acff5dfee36a884afcf5
           path: auditor
           persist-credentials: false
       - name: Compare with target and resolve downstream imports
