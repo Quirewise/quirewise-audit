@@ -1,0 +1,40 @@
+name: Cross-repository integration
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - integration.json
+      - checkout_integration.py
+      - .github/workflows/integration.yml
+permissions:
+  contents: read
+jobs:
+  public-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 checkout_integration.py
+      - run: python3 audit.py --workspace integration
+      - name: Check the conformance corpus
+        working-directory: integration/quirewise-conformance
+        run: python3 tools/audit_corpus.py --manifest corpus/manifest.json --report ../../reports/corpus.json
+      - name: Build the candidate parser and SDK with their public dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for package in types core pdf crypto deflate jpeg jp2 jbig2 ccitt png charset bzip2 lzma; do
+            args+=("-DQUIREWISE_${package^^}_SOURCE_DIR=$PWD/integration/quirewise-$package")
+          done
+          cmake -S integration/quirewise-pdf-sdk -B build -DCMAKE_BUILD_TYPE=Release "${args[@]}"
+          cmake --build build --parallel 4
+          ctest --test-dir build --no-tests=error --output-on-failure --parallel 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: integration-results
+          path: reports/
+          if-no-files-found: error
