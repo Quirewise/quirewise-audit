@@ -26,6 +26,11 @@ class Cleanliness(unittest.TestCase):
         with self.assertRaises(SyntaxError):
             self.rules('if :')
 
+    def test_public_reexports(self):
+        self.assertFalse(self.rules('from api import open_doc, close_doc\n__all__ = ["open_doc"]\n__all__ += ("close_doc",)'))
+        self.assertFalse(self.rules('from api import open_doc as open_doc'))
+        self.assertEqual(self.rules('import a, b\n__all__ = ["a"]'), [(1, 'py-import')])
+
     def test_directives(self):
         text = '/*\n#if 0\n*/\n"#if 0"\n// #if 0\n#if FEATURE\n#elif 0 // old\n#endif\n#if (0)\n#endif\n#if 0 || X\n#endif'
         self.assertEqual(list(disabled_lines(text)), [7, 9])
@@ -52,7 +57,8 @@ class Cleanliness(unittest.TestCase):
             src = root / 'candidate'
             src.mkdir()
             def commit(code):
-                (src / 'unit.c').write_text(code, encoding='utf-8')
+                (src / 'fragment.c').write_text('/* included */\n', encoding='utf-8')
+                (src / 'unit.c').write_text('#include "fragment.c"\n' + code, encoding='utf-8')
                 sp.run(['git', 'add', '.'], cwd=src, check=True)
                 sp.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
                         'commit', '-qm', 'fixture'], cwd=src, check=True)
@@ -64,6 +70,7 @@ class Cleanliness(unittest.TestCase):
             commit('static int orphan(void) {return 1;}\nint public_api(void) {int a;return ACTIVE;return 1;}\n')
             old = scan('types', src, 'HEAD~1', root / 'base', 'clang-18')
             new = scan('types', src, 'HEAD', root / 'head', 'clang-18')
+            self.assertEqual(new['included'], ['fragment.c'])
             self.assertEqual(compare(old, new), 3)
             self.assertEqual({f['rule'] for f in new['findings']}, {'unreachable-code-return', 'unused-variable',
                              'unused-function', 'outside-build', 'cpp-disabled'})

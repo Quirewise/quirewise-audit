@@ -48,10 +48,16 @@ def python_issues(text, path):
                         break
     used = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)}
     for node in tree.body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            if any(isinstance(t, ast.Name) and t.id == '__all__' for t in targets):
+                if isinstance(node.value, (ast.List, ast.Tuple, ast.Set)):
+                    used.update(x.value for x in node.value.elts if isinstance(x, ast.Constant))
+    for node in tree.body:
         if isinstance(node, (ast.Import, ast.ImportFrom)) and getattr(node, 'module', '') != '__future__':
             for alias in node.names:
                 name = alias.asname or alias.name.split('.')[0]
-                if name != '*' and name not in used:
+                if name != '*' and name not in used and alias.asname != alias.name:
                     yield node.lineno, 'py-import', f'Check re-export or side effects of {name}', 'review'
 
 
@@ -85,7 +91,7 @@ def compile_units(name, src, build, libraries, cc, tracked, add):
     sp.run(['cmake', '-G', 'Unix Makefiles', '-S', src / 'build' if name == 'dist' else src,
             '-B', build, *opts], check=True, timeout=240)
     database = json.loads((build / 'compile_commands.json').read_bytes())
-    covered = set()
+    covered, included = set(), set()
     commands = 0
     for row in database:
         cwd = Path(row['directory'])
@@ -101,10 +107,15 @@ def compile_units(name, src, build, libraries, cc, tracked, add):
             index = args.index('-o')
             del args[index:index+2]
         args.remove('-c')
-        res = sp.run([cc, *args, *FLAGS], cwd=cwd, capture_output=True, text=True, timeout=120)
+        res = sp.run([cc, *args, *FLAGS, '-H'], cwd=cwd, capture_output=True, text=True, timeout=120)
         if res.returncode:
-            raise RuntimeError(f'{path} failed analysis\n{res.stderr[:1600]}')
+            raise RuntimeError(f'{path} failed analysis\n{res.stderr[-1600:]}')
         for line in res.stderr.splitlines():
+            if inc := re.fullmatch(r'\.+ (.+\.c)', line):
+                child = (cwd / inc[1]).resolve()
+                if child.is_relative_to(src) and child.relative_to(src).as_posix() in tracked:
+                    included.add(child.relative_to(src).as_posix())
+                continue
             m = DIAG.match(line)
             if not m or not (m[5] in WARNINGS or m[5].startswith(('unreachable-code', 'tautological-'))):
                 continue
@@ -119,7 +130,7 @@ def compile_units(name, src, build, libraries, cc, tracked, add):
         covered.add(path)
     if not covered:
         raise RuntimeError('No tracked C translation units analyzed')
-    return sorted(covered), commands
+    return sorted(covered), sorted(included - covered), commands
 
 
 def scan(name, repo, rev, scratch, cc):
@@ -146,22 +157,22 @@ def scan(name, repo, rev, scratch, cc):
         else:
             for line in disabled_lines(text):
                 add(path, line, 'cpp-disabled', 'Explicitly disabled preprocessor branch', 'review')
-    covered, count = [], 0
+    covered, included, count = [], [], 0
     if c_files:
         src = scratch / 'source'
         sp.run(['git', 'clone', '--quiet', '--no-checkout', '--local', '--no-hardlinks', repo, src], check=True)
         git(src, 'checkout', '--quiet', '--detach', rev)
-        covered, count = compile_units(name, src, scratch / 'build', scratch.parent / 'libraries', cc, files, add)
-    for path in sorted(c_files - set(covered)):
+        covered, included, count = compile_units(name, src, scratch / 'build', scratch.parent / 'libraries', cc, files, add)
+    for path in sorted(c_files - set(covered) - set(included)):
         add(path, 0, 'outside-build', 'No standalone unit in this CMake configuration', 'review')
-    return dict(revision=rev, compiled=covered, commands=count, tracked_c=len(c_files), python=py_files,
+    return dict(revision=rev, compiled=covered, included=included, commands=count, tracked_c=len(c_files), python=py_files,
                 findings=[findings[k] for k in sorted(findings)])
 
 
 def compare(base, head):
     remaining = Counter(f['fingerprint'] for f in base['findings'])
     failures = 0
-    lost = set(base['compiled']) - set(head['compiled'])
+    lost = set(base['compiled']) | set(base.get('included', []))
     for f in head['findings']:
         key = f['fingerprint']
         f['new'] = remaining[key] == 0
@@ -213,7 +224,7 @@ def main():
     lines = [f"## Code cleanliness — {report['status']}", '']
     if 'error' not in report:
         items = report['findings']
-        lines += [f"{len(report['compiled'])}/{report['tracked_c']} tracked C files compiled · "
+        lines += [f"{len(report['compiled'])} standalone + {len(report['included'])} included / {report['tracked_c']} tracked C files · "
                   f"{len(report['python'])} Python files · {len(items)} findings · "
                   f"{report['failures']} new failures", '']
         for f in sorted(items, key=lambda f: (not f['new'], f['level'])):

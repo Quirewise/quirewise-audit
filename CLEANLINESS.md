@@ -14,7 +14,7 @@ Download `cleanliness` from the caller run. `summary.md` lists locations. `clean
 | --- | --- |
 | Clang unreachable statements, unused internal functions, variables, labels, local typedefs, unused values and variables assigned but never read in tracked C units | Fail |
 | First unreachable statement in a Python suite after return, raise, break, continue or a fully terminating if/else | Fail |
-| A tracked C file previously compiled as a translation unit drops out of this build | Fail for review of lost coverage |
+| A previously compiled or included C file drops out of this build | Fail for review of lost coverage |
 | Literal `#if 0` or `#elif 0`, Python constant branches and potentially unused top-level imports | Review |
 | Header diagnostics, tautological comparisons and C files outside the compilation database | Review |
 
@@ -22,6 +22,6 @@ The job compares counts by path, rule, diagnostic and trimmed source line. Movin
 
 ## Limits
 
-Only tracked `.c` translation units selected by Linux CMake are checked with Clang. The scanner replays compile flags in syntax-only mode and attributes diagnostics to caller files. It skips generated units and dependency sources. Other configurations may select different code. An included `.c` fragment can legitimately lack its own build command. The preprocessor inventory covers simple literal zero directives and does not evaluate arbitrary expressions. Python import checks cannot establish side effects, exports or dynamic use. Review those before deciding on removal.
+Only tracked `.c` translation units selected by Linux CMake are checked with Clang. The scanner replays compile flags in syntax-only mode and attributes diagnostics to caller files. It skips generated units and dependency sources. Other configurations may select different code. Clang include traces identify `.c` fragments processed via other translation units. The report lists these separately under `included`. The preprocessor inventory covers simple literal zero directives and does not evaluate arbitrary expressions. Python import checks recognize literal `__all__` lists and explicit same-name aliases. They cannot establish side effects, dynamic exports or dynamic use. Review those before deciding on removal.
 
 This check does not determine whole-program reachability of exported symbols, callbacks or plugins. Untested paths and platform-specific branches alone do not establish dead code. All findings remain in the caller. No fixes are applied.
