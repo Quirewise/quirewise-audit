@@ -1,6 +1,6 @@
 # Quirewise mechanical audit
 
-The static job checks a proposed change against a public workspace snapshot using Python 3.11+ and Git. It reads Git objects without running the caller’s code. A separate [Linux leak job](RUNTIME.md) builds and runs the caller’s tests in a fresh runner. Both jobs have only `contents: read` and inherit no organization secrets.
+The static job checks a proposed change against a public workspace snapshot using Python 3.11+ and Git. It reads Git objects without running the caller’s code. A separate [Linux leak job](RUNTIME.md) builds and runs the caller’s tests in a fresh runner. The [cleanliness job](CLEANLINESS.md) checks dead branches, unused code and loss of build coverage against the target revision. All three jobs have only `contents: read` and inherit no organization secrets.
 
 ## Run locally
 
