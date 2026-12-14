@@ -70,3 +70,41 @@ jobs:
           path: leak-results/
           if-no-files-found: error
           retention-days: 14
+  cleanliness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out caller and base history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out pinned cleanliness scanner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-audit
+          ref: 53a05eadf376d186bb879baf11d1d4df40e42f13
+          path: auditor
+          persist-credentials: false
+      - name: Compare dead branches, unused code and build coverage
+        shell: bash
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          base="${PR_BASE:-${BEFORE:-}}"
+          if [[ -z "$base" || "$base" == 0000000000000000000000000000000000000000 ]]; then
+            base=$(git -C candidate merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH")
+          fi
+          python3 auditor/cleanliness.py --candidate candidate --package "${package#quirewise-}" --base "$base"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cleanliness
+          path: cleanliness-results/
+          if-no-files-found: error
+          retention-days: 14
