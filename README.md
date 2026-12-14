@@ -1,6 +1,6 @@
 # Quirewise mechanical audit
 
-The shared workflow checks a proposed change against a public workspace snapshot. Python 3.11+ and Git are sufficient. It reads Git objects, never executes the caller’s code, and needs only `contents: read`. No organization token, write permission or private checkout is needed.
+The static job checks a proposed change against a public workspace snapshot using Python 3.11+ and Git. It reads Git objects without running the caller’s code. A separate [Linux leak job](RUNTIME.md) builds and runs the caller’s tests in a fresh runner. Both jobs have only `contents: read` and inherit no organization secrets.
 
 ## Run locally
 
