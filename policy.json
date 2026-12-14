@@ -1,0 +1,24 @@
+{
+  "limits": {"warn_lines": 800, "lines": 1500, "bytes": 98304},
+  "aliases": {"text":"txt", "ebook_extras":"ebook", "office_extras":"office", "spreadsheet":"office", "audio":"media", "subtitle":"media", "comic":"page", "pdfview":"pdf_view", "pdfrender":"pdf_render", "pdfraster":"pdf_raster"},
+  "allowed": {
+    "types": [], "core": ["types"], "crypto": ["types"], "charset": ["types"],
+    "bzip2": ["types"], "ccitt": ["types"], "deflate": ["types"], "jbig2": ["types"], "jpeg": ["types"], "jp2": ["types"],
+    "png": ["deflate", "types"], "lzma": ["deflate", "types"],
+    "archive": ["core", "deflate", "lzma", "types"],
+    "txt": ["core", "charset", "types"], "data": ["core", "charset", "types"],
+    "image": ["bzip2", "ccitt", "core", "deflate", "jp2", "jpeg", "lzma", "png", "types"],
+    "pdf": ["ccitt", "core", "crypto", "deflate", "jbig2", "jp2", "jpeg", "png", "types"],
+    "pdf_view": ["core", "pdf", "types"], "pdf_render": ["core", "pdf", "pdf_view", "types"],
+    "pdf_raster": ["core", "jbig2", "jp2", "jpeg", "pdf", "pdf_render", "pdf_view", "types"],
+    "media": ["core", "crypto", "deflate", "lzma", "types"],
+    "ebook": ["archive", "charset", "core", "crypto", "data", "deflate", "txt", "types"],
+    "page": ["archive", "core", "crypto", "deflate", "image", "types"],
+    "office": ["archive", "core", "data", "image", "types"],
+    "vector": ["charset", "core", "data", "deflate", "image", "types"], "xps": ["core", "types"],
+    "cli": ["archive", "core", "data", "ebook", "image", "media", "office", "page", "pdf", "pdg", "txt", "vector", "xps"],
+    "conformance": [], "workspace": [], "dist": ["core", "types", "crypto", "charset", "txt", "pdf", "pdf_view", "pdf_raster", "office", "ebook", "image", "media", "data", "archive", "page", "vector", "xps", "pdg"], "pdf-sdk": []
+  },
+  "external": ["pdg"],
+  "components": {"pdf-sdk": {"view":"pdf_view", "render":"pdf_render", "raster":"pdf_raster"}}
+}
