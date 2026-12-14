@@ -59,6 +59,20 @@ class Audit(unittest.TestCase):
     def test_transitive_impact(self):
         self.assertEqual(consumers({'a':['b'], 'b':['c'], 'd':[]}, ['c']), ['a', 'b'])
 
+    def test_caller_only(self):
+        private = repo('pdg', **{'src/test.c': '#include "quirewise/types/page.h"',
+                                 'CMakeLists.txt': 'target_link_libraries(quirewise_pdg PUBLIC Quirewise::Types)'})
+        self.assertNotIn('pdg', PACKAGES)
+        self.assertFalse(any(k.startswith('BOUNDARY') for k in graph({'pdg': private})[1]))
+        cli = repo('cli', **{'src/a.c': '#include "quirewise/pdg/api.h"'})
+        self.assertNotIn('MISSING cli -> quirewise/pdg/api.h', graph({'cli': cli})[1])
+        self.assertIn('MISSING cli -> quirewise/pdg/api.h', graph({'cli': cli, 'pdg': private})[1])
+
+    def test_locations(self):
+        text = '/* first\nsecond */\n#include "quirewise/data/internal/xml.h"'
+        value = repo('office', **{'src/read.c': text})
+        self.assertEqual(value['imports'][0]['line'], 3)
+
     def test_baseline(self):
         state = json.loads((HERE/'baseline.json').read_text(encoding='utf-8'))
         self.assertEqual(set(state), PACKAGES)

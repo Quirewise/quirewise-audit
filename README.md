@@ -20,8 +20,12 @@ Reproduce the reference by checking out the public commits in [baseline.json](ba
 
 The daily workflow also evaluates the combined public main branches so independently merged changes are checked together. Its reference is the last reviewed baseline. PRs use the current target revision for the changed package and the reviewed snapshot for peers. A downstream impact list identifies rebuild candidates. Compilation, ABI validation and runtime compatibility require the separate package and consumer test suites.
 
-## Consumer integration
+## Deployment and triage
 
-[Cross-repository integration](.github/workflows/integration.yml) tests the exact 26 public package commits and two supporting main revisions in [integration.json](integration.json). It audits the combined graph, validates the corpus, and builds and tests the PDF SDK against the proposed parser. Run it manually or by changing the lock. Review proposed commit IDs before publishing this lock because this separate workflow compiles and executes the selected sources. It uses a fresh runner without organization secrets. The independent daily audit still reports any regression on the public default branches until the corresponding fix lands.
+All package callers use the same [workflow](.github/workflows/audit.yml) pinned by commit. The [SDK caller](https://github.com/Quirewise/quirewise-pdf-sdk/blob/main/.github/workflows/mechanical-audit.yml) is a minimal example. Each caller owns its own Actions run, job summary and `mechanical-audit` artifact. No secrets are inherited. Caller-only packages are scanned against their own base revision inside their own repository. The central `--fetch` mode only downloads registered public packages. Private source paths, revisions and findings stay in the caller's run.
 
-A caller example is available in the [PDF SDK integration branch](https://github.com/Quirewise/quirewise-pdf-sdk/blob/codex/mechanical-audit/.github/workflows/mechanical-audit.yml). Enable the check in branch rules after adoption to enforce merge protection.
+For a push the base is the previous commit, for a pull request it is the target commit, and for a new branch or manual run it is the merge base with the default branch. A manual run on the default branch inventories the current code. Review the daily public scan to see regressions against the approved snapshot. A green incremental run can still have outstanding findings.
+
+Use `audit.json` to assign follow-up work. `failures` identifies regressions, `over_limit` lists all files exceeding a hard limit, `large` provides measurements, and `locations` gives source locations of relevant imports. `debt` is the whole graph, including reference peers. `scope` identifies the repositories actually scanned. The workflow has no write access and performs no remediation. Requiring the check for merge is a separate repository rule.
+
+The optional [pinned integration exercise](.github/workflows/integration.yml) is a historical test of the original pilot commits in `integration.json`. It does not represent default branch adoption. Use [Audit verification](.github/workflows/verify.yml) for current public default branch results.

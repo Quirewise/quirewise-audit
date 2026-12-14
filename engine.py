@@ -10,6 +10,7 @@ POLICY = json.loads((HERE / 'policy.json').read_text(encoding='utf-8'))
 LIMIT = POLICY['limits']
 COMPONENTS = POLICY['components']
 PACKAGES = set(POLICY['allowed']) - {c for v in COMPONENTS.values() for c in v.values()}
+CALLERS = PACKAGES | set(POLICY['caller_only'])
 C_SUFFIX = {'.c', '.h', '.inc', '.inl', '.cpp', '.hpp', '.cc', '.cxx'}
 SOURCE = C_SUFFIX | {'.py', '.ps1', '.sh', '.cmake', '.rs', '.js', '.ts'}
 COMMENT = re.compile(r'''"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|//[^\n]*|/\*.*?\*/''', re.S)
@@ -72,9 +73,9 @@ def links(text, domain):
 
 
 def scan(package, files):
-    if package not in PACKAGES:
+    if package not in CALLERS:
         raise ValueError('Unregistered package ' + package)
-    result = dict(files=0, large={}, exports=[], domains={}, issues={})
+    result = dict(files=0, large={}, exports=[], domains={}, issues={}, imports=[])
     for path, raw in files:
         p = PurePosixPath(path)
         domain = COMPONENTS.get(package, {}).get(p.parts[0], package)
@@ -97,8 +98,21 @@ def scan(package, files):
             result['exports'].append('quirewise/' + path.split('include/quirewise/', 1)[1])
         if set(p.parts[:-1]) & {'tests', 'test', 'examples', 'tools', 'fuzz', 'fixtures'}:
             continue
-        text = COMMENT.sub(lambda m: ' ' if m[0].startswith('/') else m[0], text.replace('\\\n', ''))
-        for inc in INCLUDE.findall(text):
+        # Preserve physical lines in diagnostics, including continued directives.
+        text = COMMENT.sub(lambda m: ' ' + '\n' * m[0].count('\n')
+                           if m[0].startswith('/') else m[0], text)
+        logical = ''
+        for number, line in enumerate(text.split('\n'), 1):
+            if not logical:
+                start = number
+            if line.endswith('\\'):
+                logical += line[:-1]
+                continue
+            match = INCLUDE.match(logical + line)
+            logical = ''
+            if not match:
+                continue
+            inc = match[1]
             inc = posixpath.normpath(inc.replace('\\', '/'))
             dest = posixpath.normpath(posixpath.join(str(p.parent), inc))
             if dest.startswith('../') or dest.startswith('/') or (package in COMPONENTS and
@@ -112,6 +126,8 @@ def scan(package, files):
             if owner == domain:
                 continue
             node['uses'].add(inc)
+            result['imports'].append({'domain': domain, 'owner': owner, 'header': inc,
+                                      'path': path, 'line': start})
             if '/internal/' in inc or '/private/' in inc or '/src/' in inc:
                 key = f'PRIVATE {domain} -> {inc}'
                 result['issues'][key] = result['issues'].get(key, 0) + 1
@@ -143,11 +159,11 @@ def graph(state):
                 deps.add(owner)
                 if owner not in node['links']:
                     issues[f'UNDECLARED {domain} -> {owner}'] = 1
-                if owner not in POLICY['external'] and (owner not in owners or
+                if (owner in owners or owner not in POLICY['external']) and (owner not in owners or
                         header not in state[owners[owner]]['exports']):
                     issues[f'MISSING {domain} -> {header}'] = 1
             for dep in deps:
-                if dep not in POLICY['allowed'][domain]:
+                if dep not in POLICY['allowed'].get(domain, POLICY['caller_only'].get(domain, [])):
                     issues[f'BOUNDARY {domain} -> {dep}'] = 1
             edges[domain] = sorted(deps)
     done = set()

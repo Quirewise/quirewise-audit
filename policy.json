@@ -20,5 +20,6 @@
     "conformance": [], "workspace": [], "dist": ["core", "types", "crypto", "charset", "txt", "pdf", "pdf_view", "pdf_raster", "office", "ebook", "image", "media", "data", "archive", "page", "vector", "xps", "pdg"], "pdf-sdk": []
   },
   "external": ["pdg"],
+  "caller_only": {"pdg": ["page", "types"]},
   "components": {"pdf-sdk": {"view":"pdf_view", "render":"pdf_render", "raster":"pdf_raster"}}
 }

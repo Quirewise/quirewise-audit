@@ -7,7 +7,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from engine import HERE, LIMIT, PACKAGES, compare, consumers, graph, snapshot
+from engine import CALLERS, HERE, LIMIT, PACKAGES, compare, consumers, snapshot
 
 
 def workspace(root, ref, fetch=False):
@@ -40,18 +40,41 @@ def report(before, after, scope, out):
     result['reduced'] = {n + '/' + p: [size[0], after[n]['large'].get(p, [None])[0]]
                          for n in scope for p, size in before[n]['large'].items()
                          if after[n]['large'].get(p, [0])[0] < size[0]}
+    result['over_limit'] = sorted(path for path, (lines, size) in result['large'].items()
+                                  if lines > LIMIT['lines'] or size > LIMIT['bytes'])
+    result['locations'] = []
+    for package in sorted(scope):
+        for entry in after[package].get('imports', []):
+            domain, owner, header = entry['domain'], entry['owner'], entry['header']
+            for key in (f'{package} PRIVATE {domain} -> {header}',
+                        f'UNDECLARED {domain} -> {owner}', f'MISSING {domain} -> {header}',
+                        f'BOUNDARY {domain} -> {owner}'):
+                if key in result['debt']:
+                    result['locations'].append(dict(entry, package=package, finding=key))
     out.mkdir(parents=True, exist_ok=True)
     write(out / 'audit.json', result)
     state = 'FAIL' if result['failures'] else 'PASS'
     lines = [f'## Mechanical audit — {state}', '',
-             f"{len(scope)} repositories scanned · {result['files']} sources · "
-             f"{len(result['failures'])} regressions · {len(result['large'])} size warnings", '',
-             'Affected downstream components — ' + (', '.join(result['consumers']) or 'none outside scope'), '',
-             '### Regressions', *result['failures'], '', '### Resolved graph findings', *result['resolved'],
-             '', '### Largest files (lines / bytes)', '']
-    for path, (count, size) in sorted(result['large'].items(), key=lambda t: -t[1][0])[:20]:
-        lines.append(f'{count} / {size}  {path}')
-    summary = '\n\n'.join(html.escape(line.replace('\n', ' ').replace('\r', ' ')) for line in lines)
+             f"Repositories scanned {len(scope)} · Sources {result['files']} · "
+             f"{len(result['failures'])} regressions · {len(result['over_limit'])} above limits", '',
+             'Affected downstream components — ' + (', '.join(result['consumers']) or 'none outside scope')]
+
+    def section(title, items):
+        lines.extend(['', '### ' + title, ''])
+        for item in items or ['None']:
+            escaped = html.escape(item.replace('\n', ' ').replace('\r', ' '))
+            lines.append('- <code>' + escaped + '</code>')
+
+    section('Regressions against base', result['failures'][:100])
+    section('Resolved graph findings', result['resolved'][:100])
+    section('Current findings in scanned sources', [
+        f"{e['package']}/{e['path']} L{e['line']} — {e['finding']}" for e in result['locations'][:80]])
+    section('Files above policy limits (lines / bytes)', [
+        f"{path} — {result['large'][path][0]} / {result['large'][path][1]}"
+        for path in result['over_limit'][:100]])
+    section('Largest files (lines / bytes)', [f'{path} — {count} / {size}' for path, (count, size)
+            in sorted(result['large'].items(), key=lambda t: -t[1][0])[:20]])
+    summary = '\n'.join(lines)
     (out / 'summary.md').write_text(summary + '\n', encoding='utf-8')
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as stream:
@@ -67,7 +90,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--repo', type=Path)
     mode.add_argument('--workspace', type=Path)
-    parser.add_argument('--package', choices=sorted(PACKAGES))
+    parser.add_argument('--package', choices=sorted(CALLERS))
     parser.add_argument('--base')
     parser.add_argument('--ref', default='HEAD')
     parser.add_argument('--fetch', action='store_true')
@@ -87,6 +110,8 @@ def main():
         if not args.package or args.snapshot or args.fetch:
             parser.error('Use --repo with --package only for single-repository scans')
         name = args.package
+        if name not in PACKAGES and not args.base:
+            parser.error('Caller-only repositories require a local --base revision')
         if args.base:
             before[name] = snapshot(args.repo, name, args.base)
         scope = {name}
