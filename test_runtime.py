@@ -8,10 +8,10 @@ import unittest
 import zipfile
 from unittest.mock import patch
 
-from runtime import (CALLERS, FIXTURE_FILES, LOCK, MARKER, PACKAGES, check_tests,
+from runtime import (CALLERS, FIXTURE_FILES, LOCK, MARKER, PACKAGES, POLICY, check_tests,
                      dependencies, fixture_directory, inspect_logs, needs_fixtures,
-                     office_source, probe, source_directory, stage_fixtures,
-                     stage_source, verdict)
+                     office_source, probe, source_directory, source_options,
+                     stage_fixtures, stage_source, verdict)
 
 EML = (b'Subject: sample\nContent-Type: multipart/mixed; boundary="b"\n\n'
        b'--b\nContent-Disposition: attachment\n--b--\n')
@@ -43,6 +43,20 @@ class RuntimeAudit(unittest.TestCase):
         self.assertEqual(dependencies('types'), set())
         for sha in LOCK.values():
             self.assertRegex(sha, '^[0-9a-f]{40}$')
+
+    def test_cli_sdk_boundary(self):
+        for edge in ('pdf_view', 'pdf_raster'):
+            self.assertIn(edge, POLICY['allowed']['cli'])
+        for dep in ('archive', 'core', 'data', 'ebook', 'image', 'media', 'office',
+                    'page', 'pdf', 'pdg', 'txt', 'vector', 'xps'):
+            self.assertIn(dep, POLICY['allowed']['cli'])
+        self.assertIn('pdf-sdk', dependencies('cli'))
+        self.assertIn('pdf', dependencies('pdf-sdk'))
+        for name in ('office', 'pdf', 'image'):
+            self.assertNotIn('pdf-sdk', dependencies(name))
+        options = source_options(Path('/tmp/qw/libraries'), sorted(dependencies('cli')))
+        self.assertIn('-DQUIREWISE_PDF_SDK_SOURCE_DIR=/tmp/qw/libraries/quirewise-pdf-sdk',
+                      options)
 
     def test_nonempty_junit(self):
         with tempfile.TemporaryDirectory() as root:

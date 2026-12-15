@@ -20,6 +20,8 @@ INTEGRATION = {'dist', 'workspace', 'conformance'}
 FLAG = '-fsanitize=leak'
 MARKER = 'LeakSanitizer: detected memory leaks'
 FIXTURE_FILES = ('corpus/ci/office/attachments.eml', 'corpus/ci/office/align.hwpx')
+COMPONENT_OWNERS = {domain: package for package, components in POLICY['components'].items()
+                    for domain in components.values()}
 
 
 def dependencies(name):
@@ -32,9 +34,18 @@ def dependencies(name):
         if node in seen or node in POLICY['external'] and node != name:
             continue
         seen.add(node)
+        # A component domain is built and pinned through the repository that owns it.
+        if node in COMPONENT_OWNERS:
+            todo.append(COMPONENT_OWNERS[node])
         todo.extend(POLICY['allowed'].get(node, POLICY['caller_only'].get(node, [])))
         todo.extend(POLICY['components'].get(node, {}).values())
     return (seen & PACKAGES) - {name}
+
+
+def source_options(root, deps):
+    """CMake source directory overrides, including QUIREWISE_PDF_SDK_SOURCE_DIR."""
+    return [f'-DQUIREWISE_{n.upper().replace("-", "_")}_SOURCE_DIR={root}/quirewise-{n}'
+            for n in deps]
 
 
 def fetch(root, name):
@@ -217,7 +228,7 @@ def audit(name, candidate, out, scratch, result, cc):
     if name in INTEGRATION:
         options += [f'-DQUIREWISE_WORKSPACE={scratch}', '-DQUIREWISE_FLAVOR=full']
     else:
-        options += [f'-DQUIREWISE_{n.upper().replace("-", "_")}_SOURCE_DIR={root}/quirewise-{n}' for n in deps]
+        options += source_options(root, deps)
     result['stage'] = 'configure'
     sp.run(['cmake', '-G', 'Unix Makefiles', '-S', src, '-B', build, *options], check=True)
     commands = json.loads((build / 'compile_commands.json').read_bytes())

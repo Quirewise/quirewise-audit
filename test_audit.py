@@ -68,6 +68,20 @@ class Audit(unittest.TestCase):
         self.assertNotIn('MISSING cli -> quirewise/pdg/api.h', graph({'cli': cli})[1])
         self.assertIn('MISSING cli -> quirewise/pdg/api.h', graph({'cli': cli, 'pdg': private})[1])
 
+    def test_cli_sdk_boundary(self):
+        sdk = repo('pdf-sdk', **{
+            'view/include/quirewise/pdf_view/pdf_view.h': '',
+            'raster/include/quirewise/pdf_raster/pdf_raster.h': ''})
+        cli = repo('cli', **{
+            'src/convert.c': ('#include "quirewise/pdf_raster/pdf_raster.h"\n'
+                              '#include "quirewise/pdf_view/pdf_view.h"'),
+            'CMakeLists.txt': ('target_link_libraries(quirewise PRIVATE '
+                               'Quirewise::PdfView Quirewise::PdfRaster)')})
+        edges, issues = graph({'cli': cli, 'pdf-sdk': sdk})
+        self.assertEqual(edges['cli'], ['pdf_raster', 'pdf_view'])
+        for prefix in ('BOUNDARY cli', 'MISSING cli', 'UNDECLARED cli'):
+            self.assertFalse(any(key.startswith(prefix) for key in issues), issues)
+
     def test_locations(self):
         text = '/* first\nsecond */\n#include "quirewise/data/internal/xml.h"'
         value = repo('office', **{'src/read.c': text})
