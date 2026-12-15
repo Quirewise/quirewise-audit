@@ -82,6 +82,23 @@ class Audit(unittest.TestCase):
         for prefix in ('BOUNDARY cli', 'MISSING cli', 'UNDECLARED cli'):
             self.assertFalse(any(key.startswith(prefix) for key in issues), issues)
 
+    def test_cli_render_and_private_boundaries_stay_forbidden(self):
+        sdk = repo('pdf-sdk', **{
+            'render/include/quirewise/pdf_render/pdf_render.h': '',
+            'view/include/quirewise/pdf_view/pdf_view.h': ''})
+        direct = repo('cli', **{
+            'src/render.c': '#include "quirewise/pdf_render/pdf_render.h"',
+            'CMakeLists.txt': ('target_link_libraries(quirewise PRIVATE '
+                               'Quirewise::PdfRender)')})
+        _, issues = graph({'cli': direct, 'pdf-sdk': sdk})
+        self.assertIn('BOUNDARY cli -> pdf_render', issues)
+        self.assertNotIn('MISSING cli -> quirewise/pdf_render/pdf_render.h', issues)
+
+        private = repo('cli', **{
+            'src/private.c': '#include "quirewise/pdf/internal/pdf_internal.h"'})
+        _, issues = graph({'cli': private})
+        self.assertIn('cli PRIVATE cli -> quirewise/pdf/internal/pdf_internal.h', issues)
+
     def test_locations(self):
         text = '/* first\nsecond */\n#include "quirewise/data/internal/xml.h"'
         value = repo('office', **{'src/read.c': text})
