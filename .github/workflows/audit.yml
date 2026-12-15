@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quirewise/quirewise-audit
-          ref: 1f6bd637fcbd9762b2a0acff5dfee36a884afcf5
+          ref: 3ba681638093b8f6c91b4a60dedc13359e6045bc
           path: auditor
           persist-credentials: false
       - name: Compare with target and resolve downstream imports
@@ -54,7 +54,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quirewise/quirewise-audit
-          ref: 0c8e352e11d8de477c6fd23de92f2cc79cc36882
+          ref: 3ba681638093b8f6c91b4a60dedc13359e6045bc
           path: auditor
           persist-credentials: false
       - name: Verify LeakSanitizer and run caller tests
