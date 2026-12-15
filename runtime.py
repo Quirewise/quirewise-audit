@@ -1,14 +1,17 @@
 """Linux leak gate. All project inputs live in a disposable CI workspace."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess as sp
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
+import zipfile
 
 from engine import CALLERS, PACKAGES, POLICY, HERE
 
@@ -16,6 +19,7 @@ LOCK = json.loads((HERE / 'runtime-lock.json').read_text(encoding='utf-8'))
 INTEGRATION = {'dist', 'workspace', 'conformance'}
 FLAG = '-fsanitize=leak'
 MARKER = 'LeakSanitizer: detected memory leaks'
+FIXTURE_FILES = ('corpus/ci/office/attachments.eml', 'corpus/ci/office/align.hwpx')
 
 
 def dependencies(name):
@@ -43,6 +47,88 @@ def fetch(root, name):
                   f'https://github.com/Quirewise/quirewise-{name}.git', sha],
                  ['checkout', '--quiet', '--detach', sha]):
         sp.run(['git', *args], cwd=dest, check=True, timeout=180)
+
+
+def needs_fixtures(name):
+    """Office's extras test reads sibling conformance samples; include indirect builders."""
+    return name == 'office' or 'office' in dependencies(name)
+
+
+def office_source(root):
+    return root / 'quirewise-office'
+
+
+def fixture_directory(root):
+    # quirewise-office/CMakeLists.txt reads ${CMAKE_CURRENT_SOURCE_DIR}/../quirewise-conformance.
+    return root / 'quirewise-conformance'
+
+
+def source_directory(name, candidate, root):
+    if name in INTEGRATION:
+        return root / 'quirewise-dist/build'
+    if name == 'office':
+        return office_source(root)
+    return candidate
+
+
+def fixture_problem(rel, path):
+    if path.is_symlink() or not path.is_file():
+        return 'missing'
+    data = path.read_bytes()
+    if not data:
+        return 'empty'
+    if rel.endswith('.eml') and (b'Subject:' not in data or b'multipart/mixed' not in data):
+        return 'not a MIME multipart message'
+    if rel.endswith('.hwpx') and not zipfile.is_zipfile(path):
+        return 'not an HWPX package'
+    return None
+
+
+def stage_source(name, candidate, root):
+    """Place the caller checkout in the workspace; Office needs a real sibling layout."""
+    dest = root / ('quirewise-' + name)
+    if name != 'office':
+        dest.symlink_to(candidate, target_is_directory=True)
+        return dest
+    # A symlink would make "../quirewise-conformance" resolve against the checkout,
+    # outside the disposable workspace, so stage a writable copy instead.
+    shutil.copytree(candidate, dest, copy_function=shutil.copyfile,
+                    ignore=shutil.ignore_patterns('.git'))
+    for directory, _, files in os.walk(dest):
+        os.chmod(directory, 0o755)
+        for filename in files:
+            os.chmod(os.path.join(directory, filename), 0o644)
+    return dest
+
+
+def stage_fixtures(name, root, result):
+    """Stage locked conformance samples beside Office and fail closed when they are absent."""
+    if not needs_fixtures(name):
+        return
+    revision = LOCK.get('conformance')
+    if 'conformance' not in PACKAGES or not re.fullmatch('[0-9a-f]{40}', revision or ''):
+        raise ValueError('Unexpected public conformance revision')
+    conformance = fixture_directory(root)
+    if conformance.is_symlink():
+        # The conformance caller stages its own checkout here; its samples are the caller's.
+        revision = result.get('revision') or 'caller checkout'
+    elif not conformance.exists():
+        fetch(root, 'conformance')
+    info = {'revision': revision, 'directory': str(conformance), 'files': {}, 'missing': []}
+    result['fixtures'] = info
+    for rel in FIXTURE_FILES:
+        path = conformance / rel
+        problem = fixture_problem(rel, path)
+        if problem:
+            info['missing'].append({'path': str(path), 'reason': problem})
+            continue
+        data = path.read_bytes()
+        info['files'][rel] = {'path': str(path), 'bytes': len(data),
+                              'sha256': hashlib.sha256(data).hexdigest()}
+    if info['missing']:
+        result['fixture_errors'] = [item['path'] for item in info['missing']]
+        raise RuntimeError('Required conformance fixtures missing: ' +
+                           ', '.join(result['fixture_errors']))
 
 
 def probe(cc, scratch):
@@ -98,25 +184,37 @@ def check_tests(junit):
     return [case.get('name') for case in ran]
 
 
+def verdict(result, leaks, errors):
+    """Missing inputs or invalid diagnostics make a run incomplete before anything else."""
+    if 'error' in result or errors or result.get('fixture_errors'):
+        return 'incomplete'
+    if leaks:
+        return 'leaks'
+    if result.get('ctest_exit') or result.get('corpus_exit'):
+        return 'tests failed'
+    return 'passed'
+
+
 def audit(name, candidate, out, scratch, result, cc):
     result['stage'] = 'detector self-test'
     probe(cc, scratch)
     result['control'] = 'clean and leaking processes verified'
     root = scratch / 'libraries'
     root.mkdir()
-    (root / ('quirewise-' + name)).symlink_to(candidate, target_is_directory=True)
+    stage_source(name, candidate, root)
     result['stage'] = 'dependencies'
     deps = sorted(dependencies(name))
     result['pins'] = {n: LOCK[n] for n in deps}
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda n: fetch(root, n), deps))
+    result['stage'] = 'fixtures'
+    stage_fixtures(name, root, result)
     build = scratch / 'build'
-    src = candidate
+    src = source_directory(name, candidate, root)
     options = ['-DCMAKE_BUILD_TYPE=Debug', '-DBUILD_TESTING=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
                f'-DCMAKE_C_COMPILER={cc}', f'-DCMAKE_C_FLAGS={FLAG} -g -O1 -fno-omit-frame-pointer',
                f'-DCMAKE_EXE_LINKER_FLAGS={FLAG} -no-pie', f'-DCMAKE_SHARED_LINKER_FLAGS={FLAG}']
     if name in INTEGRATION:
-        src = root / 'quirewise-dist/build'
         options += [f'-DQUIREWISE_WORKSPACE={scratch}', '-DQUIREWISE_FLAVOR=full']
     else:
         options += [f'-DQUIREWISE_{n.upper().replace("-", "_")}_SOURCE_DIR={root}/quirewise-{n}' for n in deps]
@@ -144,6 +242,8 @@ def audit(name, candidate, out, scratch, result, cc):
     if name == 'pdf-sdk' or name in INTEGRATION:
         if 'quirewise_pdf_view_leak_test' not in result['tests']:
             raise RuntimeError('PDF open/close regression did not run')
+    if needs_fixtures(name) and 'quirewise_office_extras' not in result['tests']:
+        raise RuntimeError('Office extras regression did not run')
     if name in {'conformance', 'workspace'}:
         result['stage'] = 'corpus'
         runner = root / 'quirewise-conformance/runner.py'
@@ -175,9 +275,7 @@ def main():
         print('Audit incomplete:', result['error'], file=sys.stderr)
     found, errors = inspect_logs(out)
     result.update(leaks=found, detector_errors=errors)
-    failed = bool(result.get('ctest_exit') or result.get('corpus_exit'))
-    status = ('incomplete' if 'error' in result or errors else 'leaks' if found else
-              'tests failed' if failed else 'passed')
+    status = verdict(result, found, errors)
     result['status'] = status
     (out / 'runtime.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     summary = (f"## Runtime leak audit — {status}\n\nStage `{result['stage']}` · "
