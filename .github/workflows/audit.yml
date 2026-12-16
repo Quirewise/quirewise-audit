@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quirewise/quirewise-audit
-          ref: 3ba681638093b8f6c91b4a60dedc13359e6045bc
+          ref: a87821701ad1c4e96decb6b2d526a0b17f9a748c
           path: auditor
           persist-credentials: false
       - name: Compare with target and resolve downstream imports
@@ -54,7 +54,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quirewise/quirewise-audit
-          ref: 3ba681638093b8f6c91b4a60dedc13359e6045bc
+          ref: a87821701ad1c4e96decb6b2d526a0b17f9a748c
           path: auditor
           persist-credentials: false
       - name: Verify LeakSanitizer and run caller tests
@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Quirewise/quirewise-audit
-          ref: c77e77c5c223f18ca7e4467211b802dfa6eabb5e
+          ref: a87821701ad1c4e96decb6b2d526a0b17f9a748c
           path: auditor
           persist-credentials: false
       - name: Compare dead branches, unused code and build coverage
