@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "note": "Public header exports of standalone packages, pinned to the source revisions in the integration lock.",
+  "packages": {
+    "av1": {
+      "repo": "quirewise-av1",
+      "sha": "7dd7eb14dbce2a5435adc53aaf8e4193e9b67f74",
+      "exports": [
+        "quirewise/av1/av1.h"
+      ]
+    },
+    "heif": {
+      "repo": "quirewise-heif",
+      "sha": "eef402a4bb95778dfb19908d514fda13ab373daa",
+      "exports": [
+        "quirewise/heif/heif.h"
+      ]
+    },
+    "hevc": {
+      "repo": "quirewise-hevc",
+      "sha": "a944ee126a9b3731a747c650b748d4020ea22aba",
+      "exports": [
+        "quirewise/hevc/hevc.h"
+      ]
+    },
+    "jxl": {
+      "repo": "quirewise-jxl",
+      "sha": "8ba077c1d1bb069cca3388c5b55e1ba80eac17f9",
+      "exports": [
+        "quirewise/jxl/jxl.h"
+      ]
+    },
+    "pixel": {
+      "repo": "quirewise-pixel",
+      "sha": "7329641fa1a96e1f1c6db73395e8229f00a0ea0f",
+      "exports": [
+        "quirewise/pixel/pixel.h"
+      ]
+    },
+    "tiff": {
+      "repo": "quirewise-tiff",
+      "sha": "7d4b40aebd720065e3991bd9d60d8f62d13282fe",
+      "exports": [
+        "quirewise/tiff/tiff.h"
+      ]
+    },
+    "webp": {
+      "repo": "quirewise-webp",
+      "sha": "f02caac59504f9b7f7f194beb75a094b153658cb",
+      "exports": [
+        "quirewise/webp/webp.h"
+      ]
+    }
+  }
+}

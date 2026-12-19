@@ -1,0 +1,19 @@
+# Example caller workflow for a Quirewise repository.
+# Replace TOOL_COMMIT with the reviewed full 40-hex commit of the tool
+# repository and keep the entry itself pinned (no floating branch or tag).
+# The reusable workflow checks out the tool from Quirewise/quirewise-check;
+# enable callers only after the authorised repository rename and pin are live.
+name: Quirewise check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: Quirewise/quirewise-check/.github/workflows/audit.yml@TOOL_COMMIT
+    with:
+      phase: merge
+      config_path: .github/qw-check.json

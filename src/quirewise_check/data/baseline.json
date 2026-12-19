@@ -1,0 +1,5767 @@
+{
+  "archive": {
+    "domains": {
+      "archive": {
+        "links": [
+          "core",
+          "deflate",
+          "lzma",
+          "types"
+        ],
+        "uses": [
+          "quirewise/core/core.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/lzma/lzma.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/archive/archive.h",
+      "quirewise/archive/archive_reader.h",
+      "quirewise/archive/rar.h",
+      "quirewise/archive/seven_zip.h"
+    ],
+    "files": 43,
+    "imports": [
+      {
+        "domain": "archive",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "include/quirewise/archive/archive.h"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/archive_provider.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/archive/src/core/page_document.h"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/archive/archive_api.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/archive/rar4_filename_parser.h"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/archive/rar4_parser.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/archive/rar5_parser.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/archive/rar_api.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 4,
+        "owner": "deflate",
+        "path": "src/v03/archive/src/formats/archive/seven_zip_codec.h"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/lzma/lzma.h",
+        "line": 5,
+        "owner": "lzma",
+        "path": "src/v03/archive/src/formats/archive/seven_zip_codec.h"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 7,
+        "owner": "deflate",
+        "path": "src/v03/archive/src/formats/archive/seven_zip_extract.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 5,
+        "owner": "deflate",
+        "path": "src/v03/archive/src/formats/archive/seven_zip_native.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 6,
+        "owner": "deflate",
+        "path": "src/v03/archive/src/formats/archive/seven_zip_streams.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/archive/tar_native.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 4,
+        "owner": "deflate",
+        "path": "src/v03/archive/src/formats/archive/zip_native.c"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/image/image_internal.h"
+      },
+      {
+        "domain": "archive",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/archive/src/formats/image/image_internal.h"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/v03/archive/src/formats/archive/zip_native.c": [
+        924,
+        34955
+      ]
+    },
+    "sha": "6c9c7dc45e834a9b6b7fe6e609a3963ba9b9eb6f"
+  },
+  "bzip2": {
+    "domains": {
+      "bzip2": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/bzip2/bzip2.h"
+    ],
+    "files": 7,
+    "imports": [
+      {
+        "domain": "bzip2",
+        "header": "quirewise/types/status.h",
+        "line": 18,
+        "owner": "types",
+        "path": "include/quirewise/bzip2/bzip2.h"
+      }
+    ],
+    "issues": {},
+    "large": {},
+    "sha": "fd51445f0c0bc9e52ad1d01c016b375150a358a2"
+  },
+  "ccitt": {
+    "domains": {
+      "ccitt": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/ccitt/ccitt.h"
+    ],
+    "files": 9,
+    "imports": [
+      {
+        "domain": "ccitt",
+        "header": "quirewise/types/status.h",
+        "line": 27,
+        "owner": "types",
+        "path": "include/quirewise/ccitt/ccitt.h"
+      }
+    ],
+    "issues": {},
+    "large": {},
+    "sha": "e1a2dae2da46486e3a69a91d43ed44b607b105c7"
+  },
+  "charset": {
+    "domains": {
+      "charset": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/charset/charset.h"
+    ],
+    "files": 5,
+    "imports": [
+      {
+        "domain": "charset",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "include/quirewise/charset/charset.h"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/charset_tables.h": [
+        268038,
+        9651389
+      ]
+    },
+    "sha": "b5df2b72bf8f15269437662ffcce65ff44a26a03"
+  },
+  "cli": {
+    "domains": {
+      "cli": {
+        "links": [
+          "archive",
+          "core",
+          "data",
+          "ebook",
+          "image",
+          "media",
+          "office",
+          "page",
+          "pdf",
+          "pdf_raster",
+          "pdf_view",
+          "pdg",
+          "txt",
+          "vector",
+          "xps"
+        ],
+        "uses": [
+          "quirewise/archive/archive.h",
+          "quirewise/audio/audio.h",
+          "quirewise/comic/comic.h",
+          "quirewise/core/core.h",
+          "quirewise/data/data.h",
+          "quirewise/ebook/ebook.h",
+          "quirewise/ebook_extras/ebook_extras.h",
+          "quirewise/image/image.h",
+          "quirewise/office/office.h",
+          "quirewise/office_extras/office_extras.h",
+          "quirewise/page/page.h",
+          "quirewise/pdf/pdf.h",
+          "quirewise/pdf_raster/pdf_raster.h",
+          "quirewise/pdf_view/pdf_view.h",
+          "quirewise/pdg/provider.h",
+          "quirewise/spreadsheet/spreadsheet.h",
+          "quirewise/subtitle/subtitle.h",
+          "quirewise/text/text.h",
+          "quirewise/txt/txt.h",
+          "quirewise/vector/vector.h",
+          "quirewise/xps/xps.h"
+        ]
+      }
+    },
+    "exports": [],
+    "files": 11,
+    "imports": [
+      {
+        "domain": "cli",
+        "header": "quirewise/core/core.h",
+        "line": 10,
+        "owner": "core",
+        "path": "src/cli_commands.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/pdf/pdf.h",
+        "line": 12,
+        "owner": "pdf",
+        "path": "src/cli_commands.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/pdf_raster/pdf_raster.h",
+        "line": 15,
+        "owner": "pdf_raster",
+        "path": "src/cli_commands.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 16,
+        "owner": "pdf_view",
+        "path": "src/cli_commands.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/core/core.h",
+        "line": 9,
+        "owner": "core",
+        "path": "src/cli_private.h"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/core/core.h",
+        "line": 19,
+        "owner": "core",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/txt/txt.h",
+        "line": 21,
+        "owner": "txt",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/pdf/pdf.h",
+        "line": 23,
+        "owner": "pdf",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/office/office.h",
+        "line": 26,
+        "owner": "office",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/ebook/ebook.h",
+        "line": 29,
+        "owner": "ebook",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/image/image.h",
+        "line": 32,
+        "owner": "image",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/subtitle/subtitle.h",
+        "line": 35,
+        "owner": "media",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/data/data.h",
+        "line": 38,
+        "owner": "data",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/text/text.h",
+        "line": 41,
+        "owner": "txt",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/comic/comic.h",
+        "line": 44,
+        "owner": "page",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/archive/archive.h",
+        "line": 47,
+        "owner": "archive",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/page/page.h",
+        "line": 50,
+        "owner": "page",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/pdg/provider.h",
+        "line": 53,
+        "owner": "pdg",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/vector/vector.h",
+        "line": 56,
+        "owner": "vector",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/audio/audio.h",
+        "line": 59,
+        "owner": "media",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/spreadsheet/spreadsheet.h",
+        "line": 62,
+        "owner": "office",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/ebook_extras/ebook_extras.h",
+        "line": 65,
+        "owner": "ebook",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/office_extras/office_extras.h",
+        "line": 68,
+        "owner": "office",
+        "path": "src/main.c"
+      },
+      {
+        "domain": "cli",
+        "header": "quirewise/xps/xps.h",
+        "line": 71,
+        "owner": "xps",
+        "path": "src/main.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/cli_commands.c": [
+        890,
+        35066
+      ],
+      "src/main.c": [
+        1183,
+        42898
+      ],
+      "tests/cli_smoke.py": [
+        1335,
+        70172
+      ],
+      "tests/conformance/runner.py": [
+        1025,
+        41491
+      ]
+    },
+    "sha": "61692b7d8713445686d5475ca820437dfe69d067"
+  },
+  "core": {
+    "domains": {
+      "core": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/core/api.h",
+      "quirewise/core/base.h",
+      "quirewise/core/core.h",
+      "quirewise/core/flate.h",
+      "quirewise/core/io.h",
+      "quirewise/core/ir.h",
+      "quirewise/core/layout.h",
+      "quirewise/core/provider.h",
+      "quirewise/core/registry.h",
+      "quirewise/core/repair.h",
+      "quirewise/core/report.h",
+      "quirewise/core/serialize.h",
+      "quirewise/core/xml.h",
+      "quirewise/core/zip.h",
+      "quirewise/core/zip_write.h"
+    ],
+    "files": 41,
+    "imports": [
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 20,
+        "owner": "types",
+        "path": "include/quirewise/core/api.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 15,
+        "owner": "types",
+        "path": "include/quirewise/core/base.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 27,
+        "owner": "types",
+        "path": "include/quirewise/core/core.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 14,
+        "owner": "types",
+        "path": "include/quirewise/core/flate.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 20,
+        "owner": "types",
+        "path": "include/quirewise/core/io.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 28,
+        "owner": "types",
+        "path": "include/quirewise/core/ir.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 15,
+        "owner": "types",
+        "path": "include/quirewise/core/registry.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 19,
+        "owner": "types",
+        "path": "include/quirewise/core/report.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 18,
+        "owner": "types",
+        "path": "include/quirewise/core/serialize.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 12,
+        "owner": "types",
+        "path": "include/quirewise/core/xml.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 13,
+        "owner": "types",
+        "path": "include/quirewise/core/zip.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 18,
+        "owner": "types",
+        "path": "include/quirewise/core/zip_write.h"
+      },
+      {
+        "domain": "core",
+        "header": "quirewise/types/status.h",
+        "line": 19,
+        "owner": "types",
+        "path": "src/internal.h"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/api.c": [
+        1309,
+        49952
+      ],
+      "src/io.c": [
+        1164,
+        35677
+      ],
+      "src/ir.c": [
+        1278,
+        44677
+      ],
+      "src/json_read.c": [
+        3712,
+        119789
+      ],
+      "src/json_write.c": [
+        1380,
+        48089
+      ],
+      "src/xml.c": [
+        1560,
+        52049
+      ],
+      "tests/zip_test.c": [
+        1140,
+        37447
+      ]
+    },
+    "sha": "f8874fb7601515e6373b5d01856ffeb84a0ec2da"
+  },
+  "crypto": {
+    "domains": {
+      "crypto": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/crypto/crypto.h"
+    ],
+    "files": 13,
+    "imports": [
+      {
+        "domain": "crypto",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "include/quirewise/crypto/crypto.h"
+      }
+    ],
+    "issues": {},
+    "large": {},
+    "sha": "c002a02902981433939713c72647324a4fda0fe7"
+  },
+  "data": {
+    "domains": {
+      "data": {
+        "links": [
+          "charset",
+          "core",
+          "types"
+        ],
+        "uses": [
+          "quirewise/charset/charset.h",
+          "quirewise/core/core.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/data/data.h",
+      "quirewise/data/internal/data.h",
+      "quirewise/data/internal/docbook.h",
+      "quirewise/data/internal/opml.h",
+      "quirewise/data/xml.h"
+    ],
+    "files": 57,
+    "imports": [
+      {
+        "domain": "data",
+        "header": "quirewise/core/core.h",
+        "line": 13,
+        "owner": "core",
+        "path": "include/quirewise/data/data.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "include/quirewise/data/internal/data.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/data_provider.c"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/audio_document.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/data_document.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/format_registry.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/data/src/core/format_registry.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/layout_document.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/page_document.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/core/writer_registry.h"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/charset/charset.h",
+        "line": 9,
+        "owner": "charset",
+        "path": "src/v03/data/src/core/xml_encoding.c"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/charset/charset.h",
+        "line": 2,
+        "owner": "charset",
+        "path": "src/v03/data/src/core/xml_parser.c"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/formats/text/data_api.c"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/formats/text/toml_format.c"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/v03/data/src/formats/text/vcard_format.c"
+      },
+      {
+        "domain": "data",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/data/src/formats/text/yaml_format.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/v03/data/src/core/xml_document.c": [
+        860,
+        32116
+      ],
+      "src/v03/data/src/core/xml_dtd.c": [
+        1380,
+        59614
+      ],
+      "src/v03/data/src/core/xml_parser.c": [
+        1115,
+        40095
+      ],
+      "src/v03/data/src/core/xml_validate.c": [
+        1139,
+        45902
+      ],
+      "src/v03/data/src/formats/text/docbook_format.c": [
+        1001,
+        42679
+      ],
+      "src/v03/data/src/formats/text/json_format.c": [
+        1125,
+        43259
+      ],
+      "src/v03/data/src/formats/text/toml_format.c": [
+        1445,
+        56190
+      ],
+      "src/v03/data/src/formats/text/vcard_format.c": [
+        1375,
+        53347
+      ],
+      "src/v03/data/src/formats/text/xml_format.c": [
+        1247,
+        46004
+      ],
+      "src/v03/data/src/formats/text/yaml_format.c": [
+        1441,
+        55475
+      ]
+    },
+    "sha": "022515c79b25e98f88d64fd49fb9d24d770918b6"
+  },
+  "deflate": {
+    "domains": {
+      "deflate": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/deflate/deflate.h"
+    ],
+    "files": 11,
+    "imports": [
+      {
+        "domain": "deflate",
+        "header": "quirewise/types/status.h",
+        "line": 23,
+        "owner": "types",
+        "path": "include/quirewise/deflate/deflate.h"
+      }
+    ],
+    "issues": {},
+    "large": {},
+    "sha": "56851fdb7648d5a36e964542ca8c22f20ac9406b"
+  },
+  "ebook": {
+    "domains": {
+      "ebook": {
+        "links": [
+          "archive",
+          "charset",
+          "core",
+          "crypto",
+          "data",
+          "deflate",
+          "txt",
+          "types"
+        ],
+        "uses": [
+          "quirewise/archive/archive_reader.h",
+          "quirewise/charset/charset.h",
+          "quirewise/core/core.h",
+          "quirewise/core/zip_write.h",
+          "quirewise/crypto/crypto.h",
+          "quirewise/data/xml.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/txt/plain_text.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/ebook/ebook.h",
+      "quirewise/ebook/internal/htmlz.h",
+      "quirewise/ebook/internal/mdd.h",
+      "quirewise/ebook/internal/mdx.h",
+      "quirewise/ebook/internal/pml.h",
+      "quirewise/ebook/internal/text_archive.h",
+      "quirewise/ebook_extras/ebook_extras.h",
+      "quirewise/epub.h",
+      "quirewise/fb2.h",
+      "quirewise/htmlz.h",
+      "quirewise/mdd.h",
+      "quirewise/mdx.h",
+      "quirewise/mobi.h",
+      "quirewise/pml.h",
+      "quirewise/text_archive.h"
+    ],
+    "files": 83,
+    "imports": [
+      {
+        "domain": "ebook",
+        "header": "quirewise/core/core.h",
+        "line": 18,
+        "owner": "core",
+        "path": "include/quirewise/ebook/ebook.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "include/quirewise/ebook_extras/ebook_extras.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/ebook_extras_provider.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/core/core.h",
+        "line": 8,
+        "owner": "core",
+        "path": "src/ebook_internal.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/core/zip_write.h",
+        "line": 6,
+        "owner": "core",
+        "path": "src/epub_write.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/audio_document.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/data_document.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/format_registry.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/format_registry.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/layout_document.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/ebook/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/data/xml.h",
+        "line": 4,
+        "owner": "data",
+        "path": "src/v03/ebook/src/core/xml_parser.h"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/charset/charset.h",
+        "line": 25,
+        "owner": "charset",
+        "path": "src/v03/ebook/src/formats/mdict/mdict_container.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 26,
+        "owner": "deflate",
+        "path": "src/v03/ebook/src/formats/mdict/mdict_container.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 27,
+        "owner": "crypto",
+        "path": "src/v03/ebook/src/formats/mdict/mdict_container.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/archive/archive_reader.h",
+        "line": 3,
+        "owner": "archive",
+        "path": "src/v03/ebook/src/formats/text/htmlz_api.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/archive/archive_reader.h",
+        "line": 3,
+        "owner": "archive",
+        "path": "src/v03/ebook/src/formats/text/text_archive_api.c"
+      },
+      {
+        "domain": "ebook",
+        "header": "quirewise/txt/plain_text.h",
+        "line": 4,
+        "owner": "txt",
+        "path": "src/v03/ebook/src/formats/text/text_archive_api.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/epub.c": [
+        1429,
+        50833
+      ],
+      "src/fb2.c": [
+        1225,
+        44066
+      ],
+      "src/mobi.c": [
+        1333,
+        47421
+      ],
+      "src/v03/ebook/src/formats/epub/epub_native.c": [
+        1586,
+        63183
+      ],
+      "src/v03/ebook/src/formats/mdict/mdict_container.c": [
+        1515,
+        60379
+      ],
+      "tests/ebook_test.c": [
+        1027,
+        37835
+      ],
+      "tests/mobi_fixtures.h": [
+        3161,
+        238037
+      ]
+    },
+    "sha": "7c849e08e35ddcbb9fac0043a31df4f221175173"
+  },
+  "image": {
+    "domains": {
+      "image": {
+        "links": [
+          "bzip2",
+          "ccitt",
+          "core",
+          "deflate",
+          "heif",
+          "jp2",
+          "jpeg",
+          "jxl",
+          "lzma",
+          "pixel",
+          "png",
+          "tiff",
+          "types",
+          "webp"
+        ],
+        "uses": [
+          "quirewise/bzip2/bzip2.h",
+          "quirewise/ccitt/ccitt.h",
+          "quirewise/core/core.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/heif/heif.h",
+          "quirewise/jp2/jp2.h",
+          "quirewise/jpeg/jpeg.h",
+          "quirewise/jxl/jxl.h",
+          "quirewise/lzma/lzma.h",
+          "quirewise/pixel/pixel.h",
+          "quirewise/png/png.h",
+          "quirewise/tiff/tiff.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h",
+          "quirewise/webp/webp.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/image/image.h",
+      "quirewise/image/pixels.h"
+    ],
+    "files": 140,
+    "imports": [
+      {
+        "domain": "image",
+        "header": "quirewise/core/core.h",
+        "line": 25,
+        "owner": "core",
+        "path": "include/quirewise/image/image.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 201,
+        "owner": "types",
+        "path": "include/quirewise/image/pixels.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/page.h",
+        "line": 26,
+        "owner": "types",
+        "path": "src/adapters/adapters.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/heif/heif.h",
+        "line": 35,
+        "owner": "heif",
+        "path": "src/adapters/heif_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jp2/jp2.h",
+        "line": 10,
+        "owner": "jp2",
+        "path": "src/adapters/jp2_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 15,
+        "owner": "jpeg",
+        "path": "src/adapters/jpeg_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jxl/jxl.h",
+        "line": 30,
+        "owner": "jxl",
+        "path": "src/adapters/jxl_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/png/png.h",
+        "line": 21,
+        "owner": "png",
+        "path": "src/adapters/png_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/tiff/tiff.h",
+        "line": 35,
+        "owner": "tiff",
+        "path": "src/adapters/tiff_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/tiff/tiff.h",
+        "line": 14,
+        "owner": "tiff",
+        "path": "src/adapters/tiff_adapter.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/webp/webp.h",
+        "line": 29,
+        "owner": "webp",
+        "path": "src/adapters/webp_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/core/page_document.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 2,
+        "owner": "jpeg",
+        "path": "src/formats/dicom/dcm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jp2/jp2.h",
+        "line": 3,
+        "owner": "jp2",
+        "path": "src/formats/dicom/dcm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/formats/dicom/dcm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 4,
+        "owner": "deflate",
+        "path": "src/formats/exr/exr_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/formats/exr/exr_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 19,
+        "owner": "deflate",
+        "path": "src/formats/exr/exr_dwa.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 7,
+        "owner": "deflate",
+        "path": "src/formats/exr/exr_piz.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/image/icns_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 2,
+        "owner": "types",
+        "path": "src/formats/image/optional_codec_stubs.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 3,
+        "owner": "deflate",
+        "path": "src/formats/image/xcf_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/formats/misc/avs_mtv_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/ccitt/ccitt.h",
+        "line": 7,
+        "owner": "ccitt",
+        "path": "src/formats/misc/cals_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/formats/misc/cals_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/misc/dds_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/formats/misc/dib_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/formats/misc/dpx_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 11,
+        "owner": "types",
+        "path": "src/formats/misc/fits_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/formats/misc/icon_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 11,
+        "owner": "jpeg",
+        "path": "src/formats/misc/jng_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 13,
+        "owner": "types",
+        "path": "src/formats/misc/jng_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 3,
+        "owner": "deflate",
+        "path": "src/formats/misc/mat_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/misc/mat_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 3,
+        "owner": "deflate",
+        "path": "src/formats/misc/miff_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/lzma/lzma.h",
+        "line": 4,
+        "owner": "lzma",
+        "path": "src/formats/misc/miff_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/bzip2/bzip2.h",
+        "line": 5,
+        "owner": "bzip2",
+        "path": "src/formats/misc/miff_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/formats/misc/miff_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/formats/misc/mng_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/formats/misc/otb_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/formats/misc/palm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/formats/misc/pcx_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/formats/misc/pfm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/formats/misc/ras_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/misc/sgi_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/formats/misc/sixel_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/formats/misc/txt_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/formats/misc/vicar_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/formats/misc/viff_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/misc/wbmp_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/misc/xbm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/misc/xpm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/formats/misc/xwd_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/pnm/pnm_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 6,
+        "owner": "deflate",
+        "path": "src/formats/psd/psb_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/formats/psd/psb_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/formats/qoi/qoi_codec.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/pixel/pixel.h",
+        "line": 12,
+        "owner": "pixel",
+        "path": "src/image_pixel_adapter.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/internal/image_internal.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/internal/image_internal.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 57,
+        "owner": "types",
+        "path": "src/internal/image_pixel_adapter.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/processing/image_processing.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/processing/scan_advanced_geometry.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/processing/scan_geometry.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/processing/scan_tone.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/core/core.h",
+        "line": 15,
+        "owner": "core",
+        "path": "src/provider/image_provider.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 15,
+        "owner": "jpeg",
+        "path": "src/reader/image_decode.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 16,
+        "owner": "types",
+        "path": "src/reader/image_reader.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/core/core.h",
+        "line": 27,
+        "owner": "core",
+        "path": "src/registry/image_registry.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/page.h",
+        "line": 29,
+        "owner": "types",
+        "path": "src/registry/image_registry.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 30,
+        "owner": "types",
+        "path": "src/registry/image_registry.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/png/png.h",
+        "line": 33,
+        "owner": "png",
+        "path": "src/sequence/image_pages.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/page.h",
+        "line": 59,
+        "owner": "types",
+        "path": "src/sequence/image_sequence.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/types/status.h",
+        "line": 60,
+        "owner": "types",
+        "path": "src/sequence/image_sequence.h"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/webp/webp.h",
+        "line": 31,
+        "owner": "webp",
+        "path": "src/sequence/image_webp_animation.c"
+      },
+      {
+        "domain": "image",
+        "header": "quirewise/png/png.h",
+        "line": 34,
+        "owner": "png",
+        "path": "src/writer/image_encode.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/formats/apng/apng_codec.c": [
+        845,
+        30252
+      ],
+      "src/formats/dicom/dcm_codec.c": [
+        889,
+        34660
+      ],
+      "src/formats/exr/exr_dwa.c": [
+        1345,
+        47753
+      ],
+      "src/formats/psd/psb_codec.c": [
+        1334,
+        50528
+      ],
+      "tests/image_apng_compose_test.c": [
+        1443,
+        53653
+      ],
+      "tests/image_heif_integration_test.c": [
+        1490,
+        61030
+      ],
+      "tests/image_pixel_adapter_test.c": [
+        995,
+        43918
+      ],
+      "tests/image_tiff_adapter_test.c": [
+        1377,
+        53270
+      ],
+      "tests/image_webp_animation_provider_test.c": [
+        827,
+        33931
+      ],
+      "tests/image_webp_jxl_adapter_test.c": [
+        825,
+        33981
+      ],
+      "tests/webp_animation_test.c": [
+        1035,
+        44161
+      ]
+    },
+    "sha": "f3a2991786a69d61ba040ac4b753a3c97ceb41dd"
+  },
+  "jbig2": {
+    "domains": {
+      "jbig2": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/jbig2/jbig2.h"
+    ],
+    "files": 19,
+    "imports": [
+      {
+        "domain": "jbig2",
+        "header": "quirewise/types/status.h",
+        "line": 41,
+        "owner": "types",
+        "path": "include/quirewise/jbig2/jbig2.h"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/jbig2_decode.c": [
+        965,
+        37587
+      ],
+      "src/jbig2_symbols_inc.h": [
+        1238,
+        45774
+      ]
+    },
+    "sha": "f051643d9545a99fb7a293f07225c8bb8b0645a7"
+  },
+  "jp2": {
+    "domains": {
+      "jp2": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/jp2/jp2.h"
+    ],
+    "files": 38,
+    "imports": [
+      {
+        "domain": "jp2",
+        "header": "quirewise/types/page.h",
+        "line": 22,
+        "owner": "types",
+        "path": "include/quirewise/jp2/jp2.h"
+      },
+      {
+        "domain": "jp2",
+        "header": "quirewise/types/status.h",
+        "line": 23,
+        "owner": "types",
+        "path": "include/quirewise/jp2/jp2.h"
+      },
+      {
+        "domain": "jp2",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/jp2_compat.h"
+      },
+      {
+        "domain": "jp2",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/jp2_compat.h"
+      },
+      {
+        "domain": "jp2",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/jp2_parser.c"
+      },
+      {
+        "domain": "jp2",
+        "header": "quirewise/types/status.h",
+        "line": 13,
+        "owner": "types",
+        "path": "src/jp2_parser_private.h"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/jp2_boxes.c": [
+        859,
+        34171
+      ],
+      "src/jp2_decode.c": [
+        1053,
+        44705
+      ],
+      "src/jp2_packet_header.c": [
+        845,
+        29486
+      ],
+      "src/jp2_packet_progression.c": [
+        856,
+        34579
+      ],
+      "src/jp2_packets.c": [
+        1453,
+        60724
+      ],
+      "src/jp2_validate.c": [
+        1276,
+        63077
+      ]
+    },
+    "sha": "9264d355e1253f159d1ae540b3b124589ecfe838"
+  },
+  "jpeg": {
+    "domains": {
+      "jpeg": {
+        "links": [
+          "types"
+        ],
+        "uses": [
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/jpeg/jpeg.h"
+    ],
+    "files": 15,
+    "imports": [
+      {
+        "domain": "jpeg",
+        "header": "quirewise/types/status.h",
+        "line": 21,
+        "owner": "types",
+        "path": "include/quirewise/jpeg/jpeg.h"
+      },
+      {
+        "domain": "jpeg",
+        "header": "quirewise/types/status.h",
+        "line": 10,
+        "owner": "types",
+        "path": "src/jpeg_decode_image.c"
+      },
+      {
+        "domain": "jpeg",
+        "header": "quirewise/types/status.h",
+        "line": 14,
+        "owner": "types",
+        "path": "src/jpeg_encode.c"
+      },
+      {
+        "domain": "jpeg",
+        "header": "quirewise/types/status.h",
+        "line": 2,
+        "owner": "types",
+        "path": "src/jpeg_parse.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/jpeg_decode_image.c": [
+        1437,
+        53416
+      ],
+      "tests/jpeg_scaled_test.c": [
+        1125,
+        39592
+      ]
+    },
+    "sha": "ce4b92510dc9f87bc0f949a9975a641bd1e769f3"
+  },
+  "lzma": {
+    "domains": {
+      "lzma": {
+        "links": [
+          "deflate",
+          "types"
+        ],
+        "uses": [
+          "quirewise/deflate/deflate.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/lzma/lzma.h"
+    ],
+    "files": 13,
+    "imports": [
+      {
+        "domain": "lzma",
+        "header": "quirewise/types/status.h",
+        "line": 22,
+        "owner": "types",
+        "path": "include/quirewise/lzma/lzma.h"
+      },
+      {
+        "domain": "lzma",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 2,
+        "owner": "deflate",
+        "path": "src/seven_zip.c"
+      }
+    ],
+    "issues": {},
+    "large": {},
+    "sha": "2979177fe3444e3548bbe246edb9fc193cfa3ed5"
+  },
+  "media": {
+    "domains": {
+      "media": {
+        "links": [
+          "core",
+          "crypto",
+          "deflate",
+          "lzma",
+          "types"
+        ],
+        "uses": [
+          "quirewise/core/core.h",
+          "quirewise/crypto/crypto.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/lzma/lzma.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/audio/audio.h",
+      "quirewise/encrypted_music.h",
+      "quirewise/media/internal/audio.h",
+      "quirewise/media/internal/encrypted_music.h",
+      "quirewise/media/internal/subtitle.h",
+      "quirewise/subtitle/subtitle.h"
+    ],
+    "files": 337,
+    "imports": [
+      {
+        "domain": "media",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "include/quirewise/audio/audio.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "include/quirewise/media/internal/subtitle.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/core/core.h",
+        "line": 13,
+        "owner": "core",
+        "path": "include/quirewise/subtitle/subtitle.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/audio_provider.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/subtitle_provider.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/subtitle_reader.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/backends/tool_bridge.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/audio_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/data_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/format_registry.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/format_registry.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/layout_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aac_ld_specific_config_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aac_pce_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aac_specific_config_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ac3_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_adts_frame_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_adts_frame_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_adts_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_adts_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_apcm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_chunks.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_chunks.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_codec_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_g711_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_g711_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_ima4_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_ima4_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_mace_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_aiff_mace_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_amr_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_amr_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ape_header_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ape_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ape_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_api.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_api.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_asf_internal.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_asf_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_au_adpcm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_au_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_aac_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_aac_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_ac3_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_ac3_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_alac_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_alac_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_amr_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_amr_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_channel_layout_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_chunks.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_g711_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_g711_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_gsm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_gsm_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_ilbc_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_ilbc_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_ima4_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_ima4_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_mace_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_mace_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_mpeg_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_mpeg_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_packet_table_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_qcelp_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_qcelp_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_qdesign_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_qdesign_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_caf_varint.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_aiff_codec_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_aiff_ima4_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_aiff_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_aiff_mace_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_asf_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_au_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_caf_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_dff_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_dsf_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_dss_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 15,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 17,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_input_packets.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_matroska_adpcm_validator.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_matroska_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_matroska_mpeg_validator.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_matroska_ms_adpcm_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_matroska_wavpack.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_mp4_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_mpc_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_ogg_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_ogg_input_packets.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_ogg_input_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_pcm_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_tak_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 12,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_wave_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_custom_wave_ms_input.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dff_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dff_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dolby_digital_common.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dolby_digital_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dolby_digital_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dsf_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dsf_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dss_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dss_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dts_bitstream.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dts_exss_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dts_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_dts_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_eac3_access_unit_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_eac3_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_flac_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_flac_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 9,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_matroska_acm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_matroska_addition_mapping_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_matroska_additions_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_matroska_ebml_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_matroska_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mp4_aac_config_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mp4_composition_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mp4_edit_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mp4_fragment_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mp4_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mp4_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mpc_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mpc_sv7_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mpc_sv8_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mpeg4_esds_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mpeg_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_mpeg_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_container.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_flac_legacy_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_flac_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_opus_head_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_opus_mapping.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_opus_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_opus_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_speex_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_stream_selector.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_vorbis_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_ogg_vorbis_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_pcm.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_pcm.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_pcm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_pcm_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_tak_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_trailing_tags.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_tta_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_tta_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_voc_adpcm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_voc_blocks.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_voc_frame_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_voc_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_voc_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_voc_repeat_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave64_chunks.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave64_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_chunks.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_chunks.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_dts_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_dts_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_dts_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_g711_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_g711_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_gsm_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_gsm_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_gsm_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ima_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ima_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ima_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ima_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_mpeg1_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_mpeg1_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_mpeg1_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_mpeg_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_mpeg_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_mpeg_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ms_block_validator.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ms_decoder.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ms_format.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ms_format.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ms_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_ms_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_rf64_bw64_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_subformat.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wave_subformat.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wavpack_matroska_correction_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wavpack_matroska_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wavpack_metadata_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wavpack_parser.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/audio/src/formats/audio/audio_wavpack_parser.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 17,
+        "owner": "crypto",
+        "path": "src/v03/audio/src/formats/audio/encrypted_music.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 20,
+        "owner": "deflate",
+        "path": "src/v03/audio/src/formats/audio/encrypted_music.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/lzma/lzma.h",
+        "line": 21,
+        "owner": "lzma",
+        "path": "src/v03/audio/src/formats/audio/encrypted_music.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 7,
+        "owner": "crypto",
+        "path": "src/v03/audio/src/formats/audio/encrypted_music_shared.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 3,
+        "owner": "crypto",
+        "path": "src/v03/audio/src/formats/audio/ncm_crypto.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/audio_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/data_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/format_registry.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/format_registry.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/layout_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/page_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/core/writer_registry.h"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/formats/subtitle/subtitle_api.c"
+      },
+      {
+        "domain": "media",
+        "header": "quirewise/types/format.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/subtitle/src/formats/subtitle/subtitle_api.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/v03/audio/src/formats/audio/audio_matroska_parser.c": [
+        1303,
+        56836
+      ],
+      "src/v03/audio/src/formats/audio/audio_mp4_parser.c": [
+        1121,
+        45609
+      ],
+      "src/v03/audio/src/formats/audio/encrypted_music.c": [
+        1412,
+        57253
+      ],
+      "src/v03/subtitle/src/formats/subtitle/ass_format.c": [
+        1004,
+        38705
+      ],
+      "src/v03/subtitle/src/formats/subtitle/sami_format.c": [
+        940,
+        35857
+      ],
+      "src/v03/subtitle/src/formats/subtitle/scc_format.c": [
+        878,
+        32711
+      ],
+      "src/v03/subtitle/src/formats/subtitle/subtitle_text.c": [
+        986,
+        40100
+      ],
+      "src/v03/subtitle/src/formats/subtitle/ttml_format.c": [
+        863,
+        31881
+      ]
+    },
+    "sha": "a181e5f6414e32cca113d2c5c95d07a932050939"
+  },
+  "office": {
+    "domains": {
+      "office": {
+        "links": [
+          "archive",
+          "core",
+          "data",
+          "image",
+          "types"
+        ],
+        "uses": [
+          "quirewise/core/core.h",
+          "quirewise/core/zip_write.h",
+          "quirewise/data/xml.h",
+          "quirewise/image/pixels.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/convert.h",
+      "quirewise/email.h",
+      "quirewise/hwpx.h",
+      "quirewise/office/internal/spreadsheet.h",
+      "quirewise/office/office.h",
+      "quirewise/office_extras/office_extras.h",
+      "quirewise/spreadsheet/spreadsheet.h"
+    ],
+    "files": 96,
+    "imports": [
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "include/quirewise/convert.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "include/quirewise/convert.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "include/quirewise/office/internal/spreadsheet.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/core.h",
+        "line": 20,
+        "owner": "core",
+        "path": "include/quirewise/office/office.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/core.h",
+        "line": 11,
+        "owner": "core",
+        "path": "include/quirewise/office_extras/office_extras.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/core.h",
+        "line": 11,
+        "owner": "core",
+        "path": "include/quirewise/spreadsheet/spreadsheet.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/zip_write.h",
+        "line": 7,
+        "owner": "core",
+        "path": "src/docx_write.c"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/extras/format_registry.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/data/xml.h",
+        "line": 9,
+        "owner": "data",
+        "path": "src/extras/hwpx_format.c"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/image/pixels.h",
+        "line": 11,
+        "owner": "image",
+        "path": "src/extras/image_adapter.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/extras/page_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/extras/png_encoder.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/extras/spreadsheet_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/data/xml.h",
+        "line": 4,
+        "owner": "data",
+        "path": "src/extras/xml_parser.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/office_extras_provider.c"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "src/office_internal.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/core/core.h",
+        "line": 5,
+        "owner": "core",
+        "path": "src/spreadsheet_provider.c"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/audio_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/data_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/format_registry.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/format_registry.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/layout_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/data/xml.h",
+        "line": 4,
+        "owner": "data",
+        "path": "src/v03/spreadsheet/src/core/xml_parser.h"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/formats/spreadsheet/spreadsheet_api.c"
+      },
+      {
+        "domain": "office",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/spreadsheet/src/formats/spreadsheet/xlsx_format.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/docx.c": [
+        1423,
+        50581
+      ],
+      "src/docx_write.c": [
+        874,
+        35025
+      ],
+      "src/extras/eml_format.c": [
+        1333,
+        52442
+      ],
+      "src/extras/hwpx_format.c": [
+        1337,
+        61207
+      ],
+      "src/odp.c": [
+        976,
+        34843
+      ],
+      "src/odt.c": [
+        1498,
+        52593
+      ],
+      "src/pptx.c": [
+        1411,
+        51440
+      ],
+      "src/v03/spreadsheet/src/formats/spreadsheet/xls_format.c": [
+        1140,
+        42382
+      ],
+      "src/v03/spreadsheet/src/formats/spreadsheet/xlsx_format.c": [
+        1187,
+        46349
+      ],
+      "src/v03/spreadsheet/src/formats/text/spreadsheet_writer.c": [
+        820,
+        33323
+      ],
+      "src/xlsx.c": [
+        1015,
+        35918
+      ],
+      "tests/office_test.c": [
+        1497,
+        57216
+      ],
+      "tests/pptx_fixtures.h": [
+        846,
+        63090
+      ]
+    },
+    "sha": "ae6283888fb4dae7dd9d25d7d76fb74e23874e1d"
+  },
+  "page": {
+    "domains": {
+      "page": {
+        "links": [
+          "archive",
+          "core",
+          "crypto",
+          "deflate",
+          "image",
+          "types"
+        ],
+        "uses": [
+          "quirewise/archive/archive_reader.h",
+          "quirewise/archive/rar.h",
+          "quirewise/archive/seven_zip.h",
+          "quirewise/core/core.h",
+          "quirewise/crypto/crypto.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/image/pixels.h",
+          "quirewise/types/api.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/comic/comic.h",
+      "quirewise/page/crypto.h",
+      "quirewise/page/djvu.h",
+      "quirewise/page/document.h",
+      "quirewise/page/image.h",
+      "quirewise/page/internal/caj.h",
+      "quirewise/page/internal/ceb.h",
+      "quirewise/page/internal/comic.h",
+      "quirewise/page/internal/page_status.h",
+      "quirewise/page/internal/uvz_parser.h",
+      "quirewise/page/page.h"
+    ],
+    "files": 72,
+    "imports": [
+      {
+        "domain": "page",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "include/quirewise/comic/comic.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/api.h",
+        "line": 22,
+        "owner": "types",
+        "path": "include/quirewise/page/crypto.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/status.h",
+        "line": 23,
+        "owner": "types",
+        "path": "include/quirewise/page/crypto.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/core/core.h",
+        "line": 14,
+        "owner": "core",
+        "path": "include/quirewise/page/document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/api.h",
+        "line": 37,
+        "owner": "types",
+        "path": "include/quirewise/page/image.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/page.h",
+        "line": 38,
+        "owner": "types",
+        "path": "include/quirewise/page/image.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/status.h",
+        "line": 39,
+        "owner": "types",
+        "path": "include/quirewise/page/image.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "include/quirewise/page/page.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/core/core.h",
+        "line": 5,
+        "owner": "core",
+        "path": "src/comic_provider.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/image/pixels.h",
+        "line": 10,
+        "owner": "image",
+        "path": "src/comic_reader.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 9,
+        "owner": "crypto",
+        "path": "src/page_crypto.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/image/pixels.h",
+        "line": 12,
+        "owner": "image",
+        "path": "src/page_image.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/core/core.h",
+        "line": 6,
+        "owner": "core",
+        "path": "src/page_provider.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/image/pixels.h",
+        "line": 12,
+        "owner": "image",
+        "path": "src/page_reader.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/archive/archive_reader.h",
+        "line": 3,
+        "owner": "archive",
+        "path": "src/v03/comic/src/formats/comic/comic_parser.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/archive/rar.h",
+        "line": 4,
+        "owner": "archive",
+        "path": "src/v03/comic/src/formats/comic/comic_parser.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/archive/seven_zip.h",
+        "line": 5,
+        "owner": "archive",
+        "path": "src/v03/comic/src/formats/comic/comic_parser.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/audio_document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/data_document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/format_registry.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/page/src/core/format_registry.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/layout_document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/page.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/page_document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 5,
+        "owner": "deflate",
+        "path": "src/v03/page/src/formats/caj/caj_parser_core.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 8,
+        "owner": "crypto",
+        "path": "src/v03/page/src/formats/ceb/ceb_format.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/page/src/formats/ceb/ceb_internal.h"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 3,
+        "owner": "deflate",
+        "path": "src/v03/page/src/formats/ceb/ceb_pdf.c"
+      },
+      {
+        "domain": "page",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 4,
+        "owner": "crypto",
+        "path": "src/v03/page/src/formats/ceb/ceb_pdf.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/v03/page/src/formats/djvu/djvu_iw44.c": [
+        806,
+        25027
+      ],
+      "src/v03/page/src/formats/djvu/djvu_jb2.c": [
+        901,
+        27553
+      ]
+    },
+    "sha": "61be432f388055c20b4ae846c635bec00b3c6015"
+  },
+  "pdf": {
+    "domains": {
+      "pdf": {
+        "links": [
+          "ccitt",
+          "core",
+          "crypto",
+          "deflate",
+          "jbig2",
+          "jp2",
+          "jpeg",
+          "png",
+          "types"
+        ],
+        "uses": [
+          "quirewise/ccitt/ccitt.h",
+          "quirewise/core/base.h",
+          "quirewise/core/core.h",
+          "quirewise/core/flate.h",
+          "quirewise/core/ir.h",
+          "quirewise/core/report.h",
+          "quirewise/crypto/crypto.h",
+          "quirewise/jbig2/jbig2.h",
+          "quirewise/jp2/jp2.h",
+          "quirewise/jpeg/jpeg.h",
+          "quirewise/png/png.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/pdf/internal/pdf_internal.h",
+      "quirewise/pdf/pdf.h",
+      "quirewise/pdf/pdf_font_render.h",
+      "quirewise/pdf/pdf_layout.h",
+      "quirewise/pdf/pdf_layout_extract.h",
+      "quirewise/pdf/pdf_model.h",
+      "quirewise/pdf/pdf_page_analysis.h",
+      "quirewise/pdf/pdf_reading_order.h",
+      "quirewise/pdf/pdf_semantic.h"
+    ],
+    "files": 178,
+    "imports": [
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 17,
+        "owner": "core",
+        "path": "include/quirewise/pdf/internal/pdf_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 20,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 45,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_font_render.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 183,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_layout.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 45,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_layout_extract.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 55,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_model.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 102,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_page_analysis.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 159,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_reading_order.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 82,
+        "owner": "core",
+        "path": "include/quirewise/pdf/pdf_semantic.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 42,
+        "owner": "core",
+        "path": "src/font/pdf_font_select.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/report.h",
+        "line": 43,
+        "owner": "core",
+        "path": "src/font/pdf_font_select.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 12,
+        "owner": "crypto",
+        "path": "src/font/pdf_font_source.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 84,
+        "owner": "core",
+        "path": "src/font/pdf_font_source.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 15,
+        "owner": "core",
+        "path": "src/font/pdf_font_source_parse.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 22,
+        "owner": "core",
+        "path": "src/font/pdf_font_widths.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 48,
+        "owner": "core",
+        "path": "src/pdf_cmap.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/types/status.h",
+        "line": 49,
+        "owner": "types",
+        "path": "src/pdf_cmap.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 9,
+        "owner": "core",
+        "path": "src/pdf_cmap_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/types/status.h",
+        "line": 10,
+        "owner": "types",
+        "path": "src/pdf_cmap_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "src/pdf_complex_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 80,
+        "owner": "core",
+        "path": "src/pdf_complex_text.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 20,
+        "owner": "core",
+        "path": "src/pdf_compose.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/crypto/crypto.h",
+        "line": 11,
+        "owner": "crypto",
+        "path": "src/pdf_crypt.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 19,
+        "owner": "core",
+        "path": "src/pdf_encoding.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/types/status.h",
+        "line": 20,
+        "owner": "types",
+        "path": "src/pdf_encoding.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 48,
+        "owner": "core",
+        "path": "src/pdf_font_mapping.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/report.h",
+        "line": 49,
+        "owner": "core",
+        "path": "src/pdf_font_mapping.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 9,
+        "owner": "core",
+        "path": "src/pdf_font_mapping_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/report.h",
+        "line": 10,
+        "owner": "core",
+        "path": "src/pdf_font_mapping_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 20,
+        "owner": "core",
+        "path": "src/pdf_font_program.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/types/status.h",
+        "line": 21,
+        "owner": "types",
+        "path": "src/pdf_font_program.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 61,
+        "owner": "core",
+        "path": "src/pdf_geometry.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 14,
+        "owner": "core",
+        "path": "src/pdf_horizontal_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 60,
+        "owner": "core",
+        "path": "src/pdf_horizontal_layout.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 41,
+        "owner": "core",
+        "path": "src/pdf_horizontal_metrics.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/flate.h",
+        "line": 10,
+        "owner": "core",
+        "path": "src/pdf_object.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 33,
+        "owner": "core",
+        "path": "src/pdf_page_analysis_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "src/pdf_provider_project.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/ir.h",
+        "line": 27,
+        "owner": "core",
+        "path": "src/pdf_provider_project.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/report.h",
+        "line": 28,
+        "owner": "core",
+        "path": "src/pdf_provider_project.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/ir.h",
+        "line": 8,
+        "owner": "core",
+        "path": "src/pdf_provider_project_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/report.h",
+        "line": 9,
+        "owner": "core",
+        "path": "src/pdf_provider_project_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 20,
+        "owner": "core",
+        "path": "src/pdf_provider_project_records.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 18,
+        "owner": "core",
+        "path": "src/pdf_semantic_internal.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/base.h",
+        "line": 24,
+        "owner": "core",
+        "path": "src/pdf_string_source.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/types/status.h",
+        "line": 25,
+        "owner": "types",
+        "path": "src/pdf_string_source.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/ccitt/ccitt.h",
+        "line": 5,
+        "owner": "ccitt",
+        "path": "src/pdf_text.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jbig2/jbig2.h",
+        "line": 6,
+        "owner": "jbig2",
+        "path": "src/pdf_text.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 7,
+        "owner": "jpeg",
+        "path": "src/pdf_text.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jp2/jp2.h",
+        "line": 8,
+        "owner": "jp2",
+        "path": "src/pdf_text.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/png/png.h",
+        "line": 12,
+        "owner": "png",
+        "path": "src/pdf_text.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/flate.h",
+        "line": 13,
+        "owner": "core",
+        "path": "src/pdf_text.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/ccitt/ccitt.h",
+        "line": 8,
+        "owner": "ccitt",
+        "path": "src/pdf_text_font.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jbig2/jbig2.h",
+        "line": 9,
+        "owner": "jbig2",
+        "path": "src/pdf_text_font.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 10,
+        "owner": "jpeg",
+        "path": "src/pdf_text_font.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jp2/jp2.h",
+        "line": 11,
+        "owner": "jp2",
+        "path": "src/pdf_text_font.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/png/png.h",
+        "line": 12,
+        "owner": "png",
+        "path": "src/pdf_text_font.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/flate.h",
+        "line": 13,
+        "owner": "core",
+        "path": "src/pdf_text_font.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/ccitt/ccitt.h",
+        "line": 8,
+        "owner": "ccitt",
+        "path": "src/pdf_text_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jbig2/jbig2.h",
+        "line": 9,
+        "owner": "jbig2",
+        "path": "src/pdf_text_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 10,
+        "owner": "jpeg",
+        "path": "src/pdf_text_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jp2/jp2.h",
+        "line": 11,
+        "owner": "jp2",
+        "path": "src/pdf_text_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/png/png.h",
+        "line": 12,
+        "owner": "png",
+        "path": "src/pdf_text_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/flate.h",
+        "line": 13,
+        "owner": "core",
+        "path": "src/pdf_text_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/png/png.h",
+        "line": 8,
+        "owner": "png",
+        "path": "src/pdf_text_path.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/png/png.h",
+        "line": 7,
+        "owner": "png",
+        "path": "src/pdf_text_shading.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/core.h",
+        "line": 42,
+        "owner": "core",
+        "path": "src/pdf_vertical_metrics.h"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/flate.h",
+        "line": 6,
+        "owner": "core",
+        "path": "src/pdf_write.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/ccitt/ccitt.h",
+        "line": 7,
+        "owner": "ccitt",
+        "path": "src/pdf_write.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jbig2/jbig2.h",
+        "line": 8,
+        "owner": "jbig2",
+        "path": "src/pdf_write.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/core/flate.h",
+        "line": 6,
+        "owner": "core",
+        "path": "src/pdf_write_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/ccitt/ccitt.h",
+        "line": 7,
+        "owner": "ccitt",
+        "path": "src/pdf_write_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/jbig2/jbig2.h",
+        "line": 8,
+        "owner": "jbig2",
+        "path": "src/pdf_write_image.c"
+      },
+      {
+        "domain": "pdf",
+        "header": "quirewise/png/png.h",
+        "line": 9,
+        "owner": "png",
+        "path": "src/pdf_write_image.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "include/quirewise/pdf/pdf_layout.h": [
+        1030,
+        52401
+      ],
+      "src/font/pdf_cff.c": [
+        953,
+        34165
+      ],
+      "src/font/pdf_font.c": [
+        1103,
+        38502
+      ],
+      "src/font/pdf_font_select.c": [
+        1381,
+        53864
+      ],
+      "src/font/pdf_font_selftype.c": [
+        867,
+        75610
+      ],
+      "src/font/pdf_font_source_parse.c": [
+        1300,
+        43626
+      ],
+      "src/font/pdf_type1_glyph.c": [
+        1044,
+        34030
+      ],
+      "src/pdf_cff_glyph.c": [
+        1318,
+        48592
+      ],
+      "src/pdf_cmap_parse.c": [
+        1174,
+        46162
+      ],
+      "src/pdf_complex_layout.c": [
+        1103,
+        45396
+      ],
+      "src/pdf_compose.c": [
+        1222,
+        41782
+      ],
+      "src/pdf_crypt.c": [
+        861,
+        31769
+      ],
+      "src/pdf_encoding.c": [
+        1289,
+        48940
+      ],
+      "src/pdf_font_mapping.c": [
+        1299,
+        51330
+      ],
+      "src/pdf_font_render.c": [
+        805,
+        32434
+      ],
+      "src/pdf_layout_builder.c": [
+        1015,
+        48254
+      ],
+      "src/pdf_layout_validate.c": [
+        821,
+        38365
+      ],
+      "src/pdf_object.c": [
+        1431,
+        47938
+      ],
+      "src/pdf_page_analysis.c": [
+        931,
+        30694
+      ],
+      "src/pdf_page_classify.c": [
+        987,
+        37924
+      ],
+      "src/pdf_page_scan.c": [
+        967,
+        34166
+      ],
+      "src/pdf_page_structure.c": [
+        1219,
+        48420
+      ],
+      "src/pdf_provider_project_records.c": [
+        1241,
+        47405
+      ],
+      "src/pdf_reading_order_blocks.c": [
+        1247,
+        53048
+      ],
+      "src/pdf_reading_order_columns.c": [
+        1410,
+        56571
+      ],
+      "src/pdf_reading_order_lines.c": [
+        1087,
+        42497
+      ],
+      "src/pdf_reading_order_output.c": [
+        985,
+        42764
+      ],
+      "src/pdf_reading_order_roles.c": [
+        858,
+        32281
+      ],
+      "src/pdf_semantic_images.c": [
+        1128,
+        38633
+      ],
+      "src/pdf_text_content.c": [
+        1004,
+        40437
+      ],
+      "src/pdf_text_font.c": [
+        1496,
+        61361
+      ],
+      "src/pdf_text_image.c": [
+        1343,
+        61874
+      ],
+      "src/pdf_text_path.c": [
+        898,
+        34858
+      ],
+      "src/pdf_write.c": [
+        1415,
+        54192
+      ],
+      "src/pdf_write_document.c": [
+        945,
+        40100
+      ],
+      "tests/pdf_complex_text_test.c": [
+        1260,
+        57460
+      ],
+      "tests/pdf_fixtures.h": [
+        909,
+        65982
+      ],
+      "tests/pdf_font_select_fixture_test.c": [
+        1311,
+        56216
+      ],
+      "tests/pdf_font_source_test.c": [
+        1240,
+        58799
+      ],
+      "tests/pdf_horizontal_layout_test.c": [
+        947,
+        39022
+      ],
+      "tests/pdf_layout_negative_test.c": [
+        859,
+        39893
+      ],
+      "tests/pdf_layout_test.c": [
+        1090,
+        51479
+      ],
+      "tests/pdf_mapping_fixture_test.c": [
+        1130,
+        49422
+      ],
+      "tests/pdf_mapping_test.c": [
+        926,
+        42083
+      ],
+      "tests/pdf_page_analysis_test.c": [
+        1113,
+        50664
+      ],
+      "tests/pdf_reading_order_test.c": [
+        1361,
+        93877
+      ],
+      "tests/pdf_semantic_test.c": [
+        1260,
+        56658
+      ],
+      "tests/pdf_vertical_layout_test.c": [
+        848,
+        39093
+      ]
+    },
+    "sha": "9ee4dec749988464f66d7a0cbeb0d014c6c15bc1"
+  },
+  "pdf-sdk": {
+    "domains": {
+      "pdf-sdk": {
+        "links": [],
+        "uses": []
+      },
+      "pdf_raster": {
+        "links": [
+          "core",
+          "jbig2",
+          "jp2",
+          "jpeg",
+          "pdf",
+          "pdf_render",
+          "pdf_view",
+          "types"
+        ],
+        "uses": [
+          "quirewise/core/repair.h",
+          "quirewise/jbig2/jbig2.h",
+          "quirewise/jp2/jp2.h",
+          "quirewise/jpeg/jpeg.h",
+          "quirewise/pdf/pdf.h",
+          "quirewise/pdf/pdf_layout.h",
+          "quirewise/pdf/pdf_semantic.h",
+          "quirewise/pdf_render/pdf_render.h",
+          "quirewise/pdf_view/pdf_view.h",
+          "quirewise/pdf_view/pdf_view_semantic.h",
+          "quirewise/types/api.h",
+          "quirewise/types/status.h"
+        ]
+      },
+      "pdf_render": {
+        "links": [
+          "core",
+          "pdf",
+          "pdf_view",
+          "types"
+        ],
+        "uses": [
+          "quirewise/pdf_view/pdf_view.h",
+          "quirewise/pdf_view/pdf_view_layout.h",
+          "quirewise/types/status.h"
+        ]
+      },
+      "pdf_view": {
+        "links": [
+          "core",
+          "pdf",
+          "types"
+        ],
+        "uses": [
+          "quirewise/core/core.h",
+          "quirewise/pdf/pdf.h",
+          "quirewise/pdf/pdf_font_render.h",
+          "quirewise/pdf/pdf_layout.h",
+          "quirewise/pdf/pdf_layout_extract.h",
+          "quirewise/pdf/pdf_model.h",
+          "quirewise/pdf/pdf_page_analysis.h",
+          "quirewise/pdf/pdf_reading_order.h",
+          "quirewise/pdf/pdf_semantic.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/pdf_raster/pdf_raster.h",
+      "quirewise/pdf_render/pdf_render.h",
+      "quirewise/pdf_view/pdf_view.h",
+      "quirewise/pdf_view/pdf_view_layout.h",
+      "quirewise/pdf_view/pdf_view_semantic.h",
+      "quirewise/qwv.h"
+    ],
+    "files": 134,
+    "imports": [
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/core/repair.h",
+        "line": 25,
+        "owner": "core",
+        "path": "raster/bindings/quirewise_view_shim.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 27,
+        "owner": "pdf_view",
+        "path": "raster/bindings/quirewise_view_shim.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf/pdf_layout.h",
+        "line": 19,
+        "owner": "pdf",
+        "path": "raster/bindings/qwv_text.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf/pdf_semantic.h",
+        "line": 20,
+        "owner": "pdf",
+        "path": "raster/bindings/qwv_text.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 21,
+        "owner": "pdf_view",
+        "path": "raster/bindings/qwv_text.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_view/pdf_view_semantic.h",
+        "line": 22,
+        "owner": "pdf_view",
+        "path": "raster/bindings/qwv_text.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 15,
+        "owner": "pdf_view",
+        "path": "raster/include/quirewise/pdf_raster/pdf_raster.h"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/types/api.h",
+        "line": 16,
+        "owner": "types",
+        "path": "raster/include/quirewise/pdf_raster/pdf_raster.h"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/types/status.h",
+        "line": 17,
+        "owner": "types",
+        "path": "raster/include/quirewise/pdf_raster/pdf_raster.h"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_render/pdf_render.h",
+        "line": 11,
+        "owner": "pdf_render",
+        "path": "raster/src/pdf_raster.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 12,
+        "owner": "pdf_view",
+        "path": "raster/src/pdf_raster.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/jbig2/jbig2.h",
+        "line": 7,
+        "owner": "jbig2",
+        "path": "raster/src/pdf_raster_path.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/jp2/jp2.h",
+        "line": 8,
+        "owner": "jp2",
+        "path": "raster/src/pdf_raster_path.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/jpeg/jpeg.h",
+        "line": 9,
+        "owner": "jpeg",
+        "path": "raster/src/pdf_raster_path.c"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "raster/src/pdf_raster_plan.h"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf/pdf.h",
+        "line": 10,
+        "owner": "pdf",
+        "path": "raster/src/pdf_raster_private.h"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_render/pdf_render.h",
+        "line": 11,
+        "owner": "pdf_render",
+        "path": "raster/src/pdf_raster_private.h"
+      },
+      {
+        "domain": "pdf_raster",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 12,
+        "owner": "pdf_view",
+        "path": "raster/src/pdf_raster_private.h"
+      },
+      {
+        "domain": "pdf_render",
+        "header": "quirewise/pdf_view/pdf_view.h",
+        "line": 20,
+        "owner": "pdf_view",
+        "path": "render/include/quirewise/pdf_render/pdf_render.h"
+      },
+      {
+        "domain": "pdf_render",
+        "header": "quirewise/pdf_view/pdf_view_layout.h",
+        "line": 21,
+        "owner": "pdf_view",
+        "path": "render/include/quirewise/pdf_render/pdf_render.h"
+      },
+      {
+        "domain": "pdf_render",
+        "header": "quirewise/types/status.h",
+        "line": 22,
+        "owner": "types",
+        "path": "render/include/quirewise/pdf_render/pdf_render.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/core/core.h",
+        "line": 18,
+        "owner": "core",
+        "path": "view/include/quirewise/pdf_view/pdf_view.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_page_analysis.h",
+        "line": 19,
+        "owner": "pdf",
+        "path": "view/include/quirewise/pdf_view/pdf_view.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/types/status.h",
+        "line": 20,
+        "owner": "types",
+        "path": "view/include/quirewise/pdf_view/pdf_view.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/core/core.h",
+        "line": 39,
+        "owner": "core",
+        "path": "view/include/quirewise/pdf_view/pdf_view_layout.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_font_render.h",
+        "line": 40,
+        "owner": "pdf",
+        "path": "view/include/quirewise/pdf_view/pdf_view_layout.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_layout.h",
+        "line": 41,
+        "owner": "pdf",
+        "path": "view/include/quirewise/pdf_view/pdf_view_layout.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/core/core.h",
+        "line": 74,
+        "owner": "core",
+        "path": "view/include/quirewise/pdf_view/pdf_view_semantic.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_layout.h",
+        "line": 75,
+        "owner": "pdf",
+        "path": "view/include/quirewise/pdf_view/pdf_view_semantic.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_reading_order.h",
+        "line": 76,
+        "owner": "pdf",
+        "path": "view/include/quirewise/pdf_view/pdf_view_semantic.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_semantic.h",
+        "line": 77,
+        "owner": "pdf",
+        "path": "view/include/quirewise/pdf_view/pdf_view_semantic.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf.h",
+        "line": 10,
+        "owner": "pdf",
+        "path": "view/src/pdf_glyph_map.h"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_page_analysis.h",
+        "line": 11,
+        "owner": "pdf",
+        "path": "view/src/pdf_view_analysis.c"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_font_render.h",
+        "line": 12,
+        "owner": "pdf",
+        "path": "view/src/pdf_view_layout.c"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_layout_extract.h",
+        "line": 13,
+        "owner": "pdf",
+        "path": "view/src/pdf_view_layout.c"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_model.h",
+        "line": 14,
+        "owner": "pdf",
+        "path": "view/src/pdf_view_layout.c"
+      },
+      {
+        "domain": "pdf_view",
+        "header": "quirewise/pdf/pdf_reading_order.h",
+        "line": 16,
+        "owner": "pdf",
+        "path": "view/src/pdf_view_reading_order.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "native/include/quirewise/qwv.h": [
+        1093,
+        42744
+      ],
+      "native/tests/qwv_text_test.c": [
+        1180,
+        49584
+      ],
+      "raster/bindings/quirewise_view_shim.c": [
+        1040,
+        40489
+      ],
+      "raster/bindings/qwv_text.c": [
+        987,
+        40330
+      ],
+      "raster/src/pdf_raster.c": [
+        859,
+        33129
+      ],
+      "raster/src/pdf_raster_path.c": [
+        946,
+        39981
+      ],
+      "raster/tests/pdf_raster_layers_test.c": [
+        873,
+        33173
+      ],
+      "raster/tests/pdf_raster_test.c": [
+        1054,
+        39712
+      ],
+      "raster/tests/pdf_raster_text_layout_test.c": [
+        977,
+        44048
+      ],
+      "render/src/pdf_render.c": [
+        1377,
+        58951
+      ],
+      "render/src/pdf_render_text.c": [
+        829,
+        34430
+      ],
+      "view/include/quirewise/pdf_view/pdf_view.h": [
+        1321,
+        61240
+      ],
+      "view/src/pdf_view.c": [
+        928,
+        32963
+      ],
+      "view/src/pdf_view_color.c": [
+        1170,
+        42604
+      ],
+      "view/src/pdf_view_content.c": [
+        1348,
+        50862
+      ],
+      "view/src/pdf_view_content_parse.c": [
+        902,
+        30657
+      ],
+      "view/src/pdf_view_draw.c": [
+        1226,
+        49856
+      ],
+      "view/src/pdf_view_fonts.c": [
+        1304,
+        51579
+      ],
+      "view/src/pdf_view_images.c": [
+        1218,
+        50798
+      ],
+      "view/src/pdf_view_text.c": [
+        1344,
+        47980
+      ],
+      "view/tests/pdf_view_metadata_test.c": [
+        1031,
+        42550
+      ],
+      "view/tests/pdf_view_reading_order_test.c": [
+        1036,
+        46237
+      ],
+      "view/tests/pdf_view_resources_test.c": [
+        940,
+        36629
+      ],
+      "view/tests/pdf_view_semantic_test.c": [
+        958,
+        44529
+      ],
+      "view/tests/pdf_view_text_test.c": [
+        1284,
+        60153
+      ]
+    },
+    "sha": "d75dee07688de84e1245ecaf9587cbafb0ba8a51"
+  },
+  "png": {
+    "domains": {
+      "png": {
+        "links": [
+          "deflate",
+          "types"
+        ],
+        "uses": [
+          "quirewise/deflate/deflate.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/png/png.h"
+    ],
+    "files": 12,
+    "imports": [
+      {
+        "domain": "png",
+        "header": "quirewise/types/status.h",
+        "line": 43,
+        "owner": "types",
+        "path": "include/quirewise/png/png.h"
+      },
+      {
+        "domain": "png",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 8,
+        "owner": "deflate",
+        "path": "src/png_decode.c"
+      },
+      {
+        "domain": "png",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 8,
+        "owner": "deflate",
+        "path": "src/png_encode.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/png_decode.c": [
+        887,
+        29159
+      ],
+      "tests/png_codec_test.c": [
+        1003,
+        37968
+      ]
+    },
+    "sha": "7524bf20cc68799c6f2944bf82258c672f5a43eb"
+  },
+  "txt": {
+    "domains": {
+      "txt": {
+        "links": [
+          "charset",
+          "core",
+          "types"
+        ],
+        "uses": [
+          "quirewise/charset/charset.h",
+          "quirewise/core/core.h",
+          "quirewise/types/format.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/text/text.h",
+      "quirewise/txt/internal/asciidoc.h",
+      "quirewise/txt/internal/html_grid.h",
+      "quirewise/txt/internal/latex.h",
+      "quirewise/txt/internal/man.h",
+      "quirewise/txt/internal/markdown.h",
+      "quirewise/txt/internal/mediawiki.h",
+      "quirewise/txt/internal/org.h",
+      "quirewise/txt/internal/rst.h",
+      "quirewise/txt/internal/rtf.h",
+      "quirewise/txt/internal/textile.h",
+      "quirewise/txt/internal/typst.h",
+      "quirewise/txt/plain_text.h",
+      "quirewise/txt/txt.h"
+    ],
+    "files": 75,
+    "imports": [
+      {
+        "domain": "txt",
+        "header": "quirewise/core/core.h",
+        "line": 14,
+        "owner": "core",
+        "path": "include/quirewise/text/text.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/core/core.h",
+        "line": 16,
+        "owner": "core",
+        "path": "include/quirewise/txt/txt.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/core/core.h",
+        "line": 11,
+        "owner": "core",
+        "path": "src/text_internal.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/text_provider.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/core/audio_document.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/core/data_document.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/core/format_registry.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/page.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/text/src/core/format_registry.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/core/layout_document.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/core/spreadsheet_document.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/core/subtitle_document.h"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/adoc_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/latex_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/markdown_api.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 5,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/markdown_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 7,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/markdown_text.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/mediawiki_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/org_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/plain_text_api.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/rst_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/rtf_api.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/charset/charset.h",
+        "line": 5,
+        "owner": "charset",
+        "path": "src/v03/text/src/formats/text/rtf_parser.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/format.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/rtf_picture_parser.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/textile_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/charset/charset.h",
+        "line": 4,
+        "owner": "charset",
+        "path": "src/v03/text/src/formats/text/txt_format.c"
+      },
+      {
+        "domain": "txt",
+        "header": "quirewise/types/status.h",
+        "line": 8,
+        "owner": "types",
+        "path": "src/v03/text/src/formats/text/typst_format.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/html.c": [
+        954,
+        32372
+      ],
+      "src/html_elements.c": [
+        1324,
+        43348
+      ],
+      "src/markdown.c": [
+        1387,
+        43752
+      ],
+      "src/v03/text/src/formats/text/latex_format.c": [
+        1147,
+        47968
+      ],
+      "src/v03/text/src/formats/text/markdown_html.c": [
+        952,
+        40891
+      ],
+      "src/v03/text/src/formats/text/markdown_parser.c": [
+        1387,
+        55342
+      ],
+      "src/v03/text/src/formats/text/rst_format.c": [
+        813,
+        29438
+      ],
+      "src/v03/text/src/formats/text/rtf_parser.c": [
+        882,
+        36837
+      ],
+      "tests/html_test.c": [
+        1116,
+        44034
+      ],
+      "tests/markdown_test.c": [
+        1181,
+        46212
+      ]
+    },
+    "sha": "8ecf279b0f1910a161a3f172469bbf9e9c898552"
+  },
+  "types": {
+    "domains": {
+      "types": {
+        "links": [],
+        "uses": []
+      }
+    },
+    "exports": [
+      "quirewise/types/api.h",
+      "quirewise/types/format.h",
+      "quirewise/types/page.h",
+      "quirewise/types/runtime.h",
+      "quirewise/types/status.h"
+    ],
+    "files": 10,
+    "imports": [],
+    "issues": {},
+    "large": {},
+    "sha": "52b043d2f327e4a27d031874bb3ed84442888943"
+  },
+  "vector": {
+    "domains": {
+      "vector": {
+        "links": [
+          "charset",
+          "core",
+          "data",
+          "deflate",
+          "image",
+          "types"
+        ],
+        "uses": [
+          "quirewise/charset/charset.h",
+          "quirewise/core/core.h",
+          "quirewise/data/xml.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/image/pixels.h",
+          "quirewise/types/format.h",
+          "quirewise/types/status.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/vector/internal/cad.h",
+      "quirewise/vector/internal/svg.h",
+      "quirewise/vector/internal/svgz.h",
+      "quirewise/vector/vector.h"
+    ],
+    "files": 26,
+    "imports": [
+      {
+        "domain": "vector",
+        "header": "quirewise/core/core.h",
+        "line": 11,
+        "owner": "core",
+        "path": "include/quirewise/vector/vector.h"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/data/xml.h",
+        "line": 4,
+        "owner": "data",
+        "path": "src/v03/vector/src/core/xml_parser.h"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/charset/charset.h",
+        "line": 3,
+        "owner": "charset",
+        "path": "src/v03/vector/src/formats/cad/cad_parse.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/types/status.h",
+        "line": 3,
+        "owner": "types",
+        "path": "src/v03/vector/src/formats/svg/svg_api.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/vector/src/formats/svg/svg_native.h"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/vector/src/formats/svg/svg_parser.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/types/status.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/vector/src/formats/svg/svg_renderer.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/types/status.h",
+        "line": 6,
+        "owner": "types",
+        "path": "src/v03/vector/src/formats/svg/svgz_api.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/deflate/deflate.h",
+        "line": 8,
+        "owner": "deflate",
+        "path": "src/v03/vector/src/formats/svg/svgz_api.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/types/format.h",
+        "line": 4,
+        "owner": "types",
+        "path": "src/v03/vector/src/formats/svg/svgz_parser_internal.h"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/core/core.h",
+        "line": 4,
+        "owner": "core",
+        "path": "src/vector_provider.c"
+      },
+      {
+        "domain": "vector",
+        "header": "quirewise/image/pixels.h",
+        "line": 9,
+        "owner": "image",
+        "path": "src/vector_reader.c"
+      }
+    ],
+    "issues": {},
+    "large": {
+      "src/v03/vector/src/formats/cad/cad_parse.c": [
+        1652,
+        59435
+      ],
+      "src/v03/vector/src/formats/cad/cad_render.c": [
+        860,
+        35770
+      ],
+      "src/v03/vector/src/formats/cad/dwg_parse.c": [
+        2481,
+        81853
+      ],
+      "src/v03/vector/src/formats/svg/svg_parser.c": [
+        1402,
+        54842
+      ]
+    },
+    "sha": "b318ff2ef520de2bb0e85003444393c686a3270c"
+  },
+  "xps": {
+    "domains": {
+      "xps": {
+        "links": [
+          "core",
+          "types"
+        ],
+        "uses": [
+          "quirewise/core/core.h",
+          "quirewise/core/xml.h",
+          "quirewise/core/zip.h"
+        ]
+      }
+    },
+    "exports": [
+      "quirewise/xps/xps.h"
+    ],
+    "files": 4,
+    "imports": [
+      {
+        "domain": "xps",
+        "header": "quirewise/core/core.h",
+        "line": 12,
+        "owner": "core",
+        "path": "include/quirewise/xps/xps.h"
+      },
+      {
+        "domain": "xps",
+        "header": "quirewise/core/core.h",
+        "line": 5,
+        "owner": "core",
+        "path": "src/xps_provider.c"
+      },
+      {
+        "domain": "xps",
+        "header": "quirewise/core/xml.h",
+        "line": 6,
+        "owner": "core",
+        "path": "src/xps_provider.c"
+      },
+      {
+        "domain": "xps",
+        "header": "quirewise/core/zip.h",
+        "line": 7,
+        "owner": "core",
+        "path": "src/xps_provider.c"
+      }
+    ],
+    "issues": {},
+    "large": {},
+    "sha": "d81fb3d6cc7fd8178c4a936fd7ec35895dd374ae"
+  }
+}

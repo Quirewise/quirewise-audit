@@ -1,4 +1,9 @@
 __pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
 reports/
 public-checkouts/
 integration/
+cleanliness-results/
+leak-results/

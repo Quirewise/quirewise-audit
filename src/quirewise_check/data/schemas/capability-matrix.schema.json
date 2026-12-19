@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quirewise:schema:capability-matrix",
+  "title": "Quirewise per-format real capability matrix",
+  "description": "Public capability-matrix artefact schema. It records observed per-format capability status and the evidence required for implemented-and-tested claims. Format-specific semantics remain in the owning repository; quirewise-check validates the artefact, status vocabulary, evidence completeness and placeholder rules only. Status vocabulary: 已实现并实测 / 已实现未实测 / 仅探测 / 不支持 / 占位. Placeholders (constant-fail stubs such as -5/-1 or skeletons) must not be reported as supported.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "baseline", "entries"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "generated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "baseline": {
+      "type": "object",
+      "required": ["repo_heads"],
+      "properties": {
+        "repo_heads": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{40}$" } },
+        "toolchain": { "type": "string" },
+        "method": { "type": "string" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": ["已实现并实测", "已实现未实测", "仅探测", "不支持", "占位"]
+    },
+    "capability": {
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": true,
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "note": { "type": "string" },
+        "placeholder": { "type": "boolean", "description": "True for constant-fail or skeleton stubs. A placeholder must use status 占位 or 不支持." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "placeholder": { "const": true } }, "required": ["placeholder"] },
+          "then": { "properties": { "status": { "enum": ["占位", "不支持"] } } }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["test_name", "sample_sha256", "command", "date", "exit_code"],
+      "additionalProperties": true,
+      "properties": {
+        "test_name": { "type": "string", "minLength": 1 },
+        "sample_sha256": { "type": "array", "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "minItems": 1 },
+        "command": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "exit_code": { "type": "integer" },
+        "log_path": { "type": "string" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "required": ["format", "owner_repo", "card", "probe", "parse", "decode", "encode", "animation", "multipage", "partial_support", "overall_status"],
+      "additionalProperties": true,
+      "properties": {
+        "format": { "type": "string", "minLength": 1 },
+        "owner_repo": { "type": "string", "minLength": 1 },
+        "card": { "type": "string", "minLength": 1 },
+        "probe": { "$ref": "#/$defs/capability" },
+        "parse": { "$ref": "#/$defs/capability" },
+        "decode": { "$ref": "#/$defs/capability" },
+        "encode": { "$ref": "#/$defs/capability" },
+        "animation": { "$ref": "#/$defs/capability" },
+        "multipage": { "$ref": "#/$defs/capability", "description": "Multi-page, frame or layer support; layers and frame index are listed separately in partial_support." },
+        "partial_support": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["bit_depth", "subsampling", "subsets", "limits"],
+          "properties": {
+            "bit_depth": { "type": "string" },
+            "subsampling": { "type": "string" },
+            "subsets": { "type": "string" },
+            "limits": { "type": "string" },
+            "layers": { "type": "string" },
+            "frame_index": { "type": "string" }
+          }
+        },
+        "overall_status": { "$ref": "#/$defs/status" },
+        "evidence": { "$ref": "#/$defs/evidence" },
+        "known_gaps": { "type": "array", "items": { "type": "string" } }
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              { "properties": { "probe": { "properties": { "status": { "const": "已实现并实测" } } } } },
+              { "properties": { "parse": { "properties": { "status": { "const": "已实现并实测" } } } } },
+              { "properties": { "decode": { "properties": { "status": { "const": "已实现并实测" } } } } },
+              { "properties": { "encode": { "properties": { "status": { "const": "已实现并实测" } } } } },
+              { "properties": { "animation": { "properties": { "status": { "const": "已实现并实测" } } } } },
+              { "properties": { "multipage": { "properties": { "status": { "const": "已实现并实测" } } } } }
+            ]
+          },
+          "then": {
+            "required": ["evidence"],
+            "properties": {
+              "evidence": {
+                "required": ["test_name", "sample_sha256", "command", "date", "exit_code"],
+                "properties": {
+                  "test_name": { "minLength": 1 },
+                  "sample_sha256": { "minItems": 1 },
+                  "command": { "minLength": 1 },
+                  "exit_code": { "const": 0 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

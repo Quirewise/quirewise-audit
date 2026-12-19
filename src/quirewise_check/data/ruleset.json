@@ -1,0 +1,1001 @@
+{
+  "schema_version": "1.0",
+  "name": "quirewise-check-ruleset",
+  "version": "2026.12.19",
+  "description": "Quirewise merge, release and dependency upgrade checks for the published libraries, SDK and command line tools.",
+  "phases": [
+    "merge",
+    "release",
+    "dependency-upgrade"
+  ],
+  "limits": {
+    "warn_lines": 800,
+    "lines": 1500,
+    "bytes": 98304
+  },
+  "aliases": {
+    "text": "txt",
+    "ebook_extras": "ebook",
+    "office_extras": "office",
+    "spreadsheet": "office",
+    "audio": "media",
+    "subtitle": "media",
+    "comic": "page",
+    "pdfview": "pdf_view",
+    "pdfrender": "pdf_render",
+    "pdfraster": "pdf_raster",
+    "hevcstatic": "hevc",
+    "heifstatic": "heif"
+  },
+  "allowed": {
+    "types": [],
+    "core": [
+      "types"
+    ],
+    "crypto": [
+      "types"
+    ],
+    "charset": [
+      "types"
+    ],
+    "bzip2": [
+      "types"
+    ],
+    "ccitt": [
+      "types"
+    ],
+    "deflate": [
+      "types"
+    ],
+    "jbig2": [
+      "types"
+    ],
+    "jpeg": [
+      "types"
+    ],
+    "jp2": [
+      "types"
+    ],
+    "png": [
+      "deflate",
+      "types"
+    ],
+    "lzma": [
+      "deflate",
+      "types"
+    ],
+    "archive": [
+      "core",
+      "deflate",
+      "lzma",
+      "types"
+    ],
+    "txt": [
+      "core",
+      "charset",
+      "types"
+    ],
+    "data": [
+      "core",
+      "charset",
+      "types"
+    ],
+    "image": [
+      "av1",
+      "bzip2",
+      "ccitt",
+      "core",
+      "deflate",
+      "heif",
+      "hevc",
+      "jp2",
+      "jpeg",
+      "jxl",
+      "lzma",
+      "pixel",
+      "png",
+      "tiff",
+      "types",
+      "webp"
+    ],
+    "pdf": [
+      "ccitt",
+      "core",
+      "crypto",
+      "deflate",
+      "jbig2",
+      "jp2",
+      "jpeg",
+      "png",
+      "types"
+    ],
+    "pdf_view": [
+      "core",
+      "pdf",
+      "types"
+    ],
+    "pdf_render": [
+      "core",
+      "pdf",
+      "pdf_view",
+      "types"
+    ],
+    "pdf_raster": [
+      "core",
+      "jbig2",
+      "jp2",
+      "jpeg",
+      "pdf",
+      "pdf_render",
+      "pdf_view",
+      "types"
+    ],
+    "media": [
+      "core",
+      "crypto",
+      "deflate",
+      "lzma",
+      "types"
+    ],
+    "ebook": [
+      "archive",
+      "charset",
+      "core",
+      "crypto",
+      "data",
+      "deflate",
+      "txt",
+      "types"
+    ],
+    "page": [
+      "archive",
+      "core",
+      "crypto",
+      "deflate",
+      "image",
+      "types"
+    ],
+    "office": [
+      "archive",
+      "core",
+      "data",
+      "image",
+      "types"
+    ],
+    "vector": [
+      "charset",
+      "core",
+      "data",
+      "deflate",
+      "image",
+      "types"
+    ],
+    "xps": [
+      "core",
+      "types"
+    ],
+    "cli": [
+      "archive",
+      "core",
+      "data",
+      "ebook",
+      "image",
+      "media",
+      "office",
+      "page",
+      "pdf",
+      "pdf_raster",
+      "pdf_view",
+      "pdg",
+      "txt",
+      "vector",
+      "xps"
+    ],
+    "conformance": [],
+    "pdf-sdk": [],
+    "av1": [],
+    "hevc": [],
+    "jxl": [],
+    "tiff": [
+      "ccitt",
+      "deflate",
+      "jpeg",
+      "types"
+    ],
+    "webp": [],
+    "heif": [
+      "av1",
+      "hevc"
+    ],
+    "pixel": []
+  },
+  "external": [
+    "pdg"
+  ],
+  "caller_only": {
+    "pdg": [
+      "page",
+      "types"
+    ]
+  },
+  "components": {
+    "pdf-sdk": {
+      "view": "pdf_view",
+      "render": "pdf_render",
+      "raster": "pdf_raster"
+    }
+  },
+  "repositories": {
+    "archive": {
+      "repo": "quirewise-archive",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "bzip2": {
+      "repo": "quirewise-bzip2",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "ccitt": {
+      "repo": "quirewise-ccitt",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "charset": {
+      "repo": "quirewise-charset",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "core": {
+      "repo": "quirewise-core",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "crypto": {
+      "repo": "quirewise-crypto",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "data": {
+      "repo": "quirewise-data",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "deflate": {
+      "repo": "quirewise-deflate",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "ebook": {
+      "repo": "quirewise-ebook",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "image": {
+      "repo": "quirewise-image",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "jbig2": {
+      "repo": "quirewise-jbig2",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "jp2": {
+      "repo": "quirewise-jp2",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "jpeg": {
+      "repo": "quirewise-jpeg",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "lzma": {
+      "repo": "quirewise-lzma",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "media": {
+      "repo": "quirewise-media",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "office": {
+      "repo": "quirewise-office",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "page": {
+      "repo": "quirewise-page",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "pdf": {
+      "repo": "quirewise-pdf",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "png": {
+      "repo": "quirewise-png",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "txt": {
+      "repo": "quirewise-txt",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "types": {
+      "repo": "quirewise-types",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "vector": {
+      "repo": "quirewise-vector",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "xps": {
+      "repo": "quirewise-xps",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "cli": {
+      "repo": "quirewise-cli",
+      "product_type": "cli",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true
+    },
+    "pdf-sdk": {
+      "repo": "quirewise-pdf-sdk",
+      "product_type": "sdk",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": true,
+      "public_context": true,
+      "release_abi_required": true
+    },
+    "conformance": {
+      "repo": "quirewise-cli",
+      "product_type": "corpus",
+      "visibility": "public",
+      "has_native_code": false,
+      "baseline_package": false,
+      "public_context": true,
+      "corpus_required": true,
+      "corpus_mode": "artifacts"
+    },
+    "pdg": {
+      "repo": "quirewise-pdg",
+      "product_type": "library",
+      "visibility": "private",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": false,
+      "caller_only": true
+    },
+    "av1": {
+      "repo": "quirewise-av1",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "hevc": {
+      "repo": "quirewise-hevc",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "jxl": {
+      "repo": "quirewise-jxl",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "tiff": {
+      "repo": "quirewise-tiff",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "webp": {
+      "repo": "quirewise-webp",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "heif": {
+      "repo": "quirewise-heif",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    },
+    "pixel": {
+      "repo": "quirewise-pixel",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true
+    }
+  },
+  "peer_exports": "peer-exports.json",
+  "jobs": {
+    "static": {
+      "title": "Static structural audit and governance checks",
+      "tier": "mandatory",
+      "rules": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P12",
+        "P13",
+        "P14"
+      ],
+      "required_for": {
+        "merge": true,
+        "release": true,
+        "dependency-upgrade": true
+      }
+    },
+    "cleanliness": {
+      "title": "Dead code, dead branches and build coverage",
+      "tier": "conditional",
+      "rules": [
+        "P07"
+      ],
+      "when": {
+        "has_native_code": true
+      }
+    },
+    "runtime": {
+      "title": "Native heap leak detection",
+      "tier": "conditional",
+      "rules": [
+        "P08"
+      ],
+      "when": {
+        "has_native_code": true
+      }
+    },
+    "corpus": {
+      "title": "Generic corpus, protocol and result verification",
+      "tier": "conditional",
+      "rules": [
+        "P16"
+      ],
+      "when": {
+        "corpus_required": true
+      }
+    },
+    "capability": {
+      "title": "Capability matrix artefact verification",
+      "tier": "conditional",
+      "rules": [
+        "P15"
+      ],
+      "when": {
+        "capability_matrix_required": true
+      }
+    }
+  },
+  "required_jobs": {
+    "merge": [
+      "static"
+    ],
+    "release": [
+      "static"
+    ],
+    "dependency-upgrade": [
+      "static"
+    ]
+  },
+  "gate_rules": {
+    "all": [
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P17"
+    ],
+    "release": [
+      "P09"
+    ],
+    "dependency-upgrade": [
+      "P18"
+    ]
+  },
+  "release_contract": {
+    "product_types": [
+      "sdk",
+      "cli"
+    ],
+    "abi_required_product_types": [
+      "sdk"
+    ],
+    "artifact_manifest_required": true,
+    "tag_target_required": true
+  },
+  "optional_checks": {
+    "performance-observation": {
+      "rule": "O01",
+      "title": "Performance observation",
+      "default": "off",
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "thresholds": {
+        "p95_ms": 200,
+        "peak_bytes": 268435456
+      }
+    },
+    "extended-samples": {
+      "rule": "O02",
+      "title": "Extended sample validation",
+      "default": "off",
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "P01",
+      "title": "File basics and size thresholds",
+      "tier": "mandatory",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Read tracked Git objects only; UTF-8 and supported modes; reject empty scans, missing repositories or revisions and unsupported source modes; >800 lines reports as large, >1500 lines or >96 KiB fails; historical overages may only shrink per path and metric; new or moved paths use the standard limits."
+    },
+    {
+      "id": "P02",
+      "title": "No cross-repository or cross-component private headers",
+      "tier": "mandatory",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Production sources may include only public installed headers from another domain or repository; new private header pairs or increased counts fail; registered historical pairs may only decrease; tests and examples are excluded."
+    },
+    {
+      "id": "P03",
+      "title": "No undeclared or implicitly transitive dependencies",
+      "tier": "mandatory",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Every cross-domain include must be backed by a direct CMake link declaration on the same domain target; headers or symbols obtained only through an upper layer's PUBLIC link do not count as declared."
+    },
+    {
+      "id": "P04",
+      "title": "Dependency direction, boundaries, cycles and consumer contracts",
+      "tier": "mandatory",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Dependencies must stay inside the reviewed allowed matrix; cycles, forbidden directions, escapes, inline C inclusion and missing headers used by consumers fail; codec and lower-level repositories must not depend on Image, PDF, SDK or CLI, and feature libraries must not depend on products."
+    },
+    {
+      "id": "P05",
+      "title": "Shared type ownership and duplicate shared declarations",
+      "tier": "mandatory",
+      "checker": "static",
+      "enforced": true,
+      "coverage": "partial",
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Shared report/status types may only be defined by their owning domain; duplicate definitions of the existing shared-type set fail. Handwritten cross-repository prototypes and include-guard collisions are catalogued as follow-up coverage for this release and are not silently treated as enforced."
+    },
+    {
+      "id": "P06",
+      "title": "CMake install/export and installed-consumer truth",
+      "tier": "conditional",
+      "checker": "release-contract",
+      "enforced": false,
+      "phases": [
+        "release"
+      ],
+      "summary": "Reserved for release packaging gates: installed headers, CMake packages, dynamic library exports and clean-prefix consumer builds. Not enabled by this tool release; owned by release packaging work."
+    },
+    {
+      "id": "P07",
+      "title": "Dead code, dead branches and build coverage (cleanliness)",
+      "tier": "conditional",
+      "checker": "cleanliness",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "when": {
+        "has_native_code": true
+      },
+      "summary": "Clang 18 semantic diagnostics on tracked C translation units; new unreachable code, unused functions/variables/labels/values and lost build coverage fail; literal disabled branches and Python review items are reported separately; missing compiler or empty analysis is incomplete."
+    },
+    {
+      "id": "P08",
+      "title": "Native heap leak detection (runtime)",
+      "tier": "conditional",
+      "checker": "runtime",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "when": {
+        "has_native_code": true
+      },
+      "summary": "Linux GCC LeakSanitizer build and CTest run with clean and intentional-leak positive controls; leak reports fail; missing detector, failed build, empty test run or missing required regression is incomplete; no leak suppressions or accepted-leak baseline."
+    },
+    {
+      "id": "P09",
+      "title": "SDK release ABI and package manifest verification",
+      "tier": "conditional",
+      "checker": "release-contract",
+      "enforced": true,
+      "phases": [
+        "release"
+      ],
+      "when": {
+        "phase": "release",
+        "product_type": [
+          "sdk",
+          "cli"
+        ]
+      },
+      "summary": "Release checks the tag-target commit, trusted ruleset SHA, package manifest hashes and (for SDK products) ABI evidence; release jobs receive only the verified artifact set; package substitution, tag mismatch or binding mismatch cannot pass."
+    },
+    {
+      "id": "P10",
+      "title": "Mandatory checks cannot be disabled or downgraded; optional isolation",
+      "tier": "mandatory",
+      "checker": "gate",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Only registered optional checks may be set to error, warn or off. Unknown options, attempts to disable or downgrade mandatory/conditional checks, and empty results are errors. The report records the effective optional configuration and optional failures never change mandatory conclusions."
+    },
+    {
+      "id": "P11",
+      "title": "Trusted tool, rules and workflow pinning",
+      "tier": "mandatory",
+      "checker": "gate",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "The tool is checked out from a fixed repository at a full 40-hex commit supplied through the organisation variable QUIREWISE_CHECK_SHA (read as a checkout ref, never concatenated into a reusable workflow uses expression); missing, malformed, mismatched or unreachable pins fail; floating branches/tags are not accepted; the actual ruleset SHA is recorded and old versions can be replayed by SHA."
+    },
+    {
+      "id": "P12",
+      "title": "Public trees, logs, packages and caches contain no internal material",
+      "tier": "mandatory",
+      "checker": "static+gate",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Public tracked sources and published artifact bundles must not reference local-only internal state, local absolute paths or internal planning markers; public checks do not read internal material and private-repository findings stay in the caller's own environment."
+    },
+    {
+      "id": "P13",
+      "title": "Repository registration and coverage",
+      "tier": "mandatory",
+      "checker": "static+gate",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Every managed repository, including new and private packages, must be registered in the trusted repository registry with product type, visibility, native-code flag and product dependencies; an unregistered package is incomplete, never skipped."
+    },
+    {
+      "id": "P14",
+      "title": "Baseline maintenance and negative controls",
+      "tier": "mandatory",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "The reviewed baseline is data with a recorded SHA; it is never refreshed automatically, and its package set must cover all registered public packages; shrinking historical overages is verified against the same baseline; negatives are maintained as executable tests."
+    },
+    {
+      "id": "P15",
+      "title": "Capability matrix artefact truth and placeholder detection",
+      "tier": "conditional",
+      "checker": "capability",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "when": {
+        "capability_matrix_required": true
+      },
+      "summary": "Validates capability-matrix artefacts: schema, status vocabulary, evidence completeness for implemented-and-tested claims, placeholder rules, and optional sample hash membership in the corpus manifest; format-specific semantics stay in owning repositories."
+    },
+    {
+      "id": "P16",
+      "title": "Generic corpus manifest, protocol and result verification",
+      "tier": "conditional",
+      "checker": "corpus",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "when": {
+        "corpus_required": true
+      },
+      "summary": "Validates the manifest schema, IR and provider descriptor schemas, manifest integrity (hash/size/file), duplicate ids, license/redistribution policy, provider format coverage and reverse wild-file checks; when observed results are required, negative cases must assert an acceptable error class rather than any non-zero exit, and skipped/excluded/unavailable/timeout/not-run cases are recorded and never counted as passed."
+    },
+    {
+      "id": "P17",
+      "title": "Aggregate required job reports and binding",
+      "tier": "mandatory",
+      "checker": "gate",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "The final check verifies every required job for the phase and trusted repository profile has exactly one report bound to the candidate commit, ruleset SHA, tool version and effective configuration, with all required rules passed and no skipped, cancelled, missing, empty, duplicate or same-name substitute evidence."
+    },
+    {
+      "id": "P18",
+      "title": "Dependency-upgrade check-record binding",
+      "tier": "conditional",
+      "checker": "gate",
+      "enforced": true,
+      "phases": [
+        "dependency-upgrade"
+      ],
+      "when": {
+        "phase": "dependency-upgrade"
+      },
+      "summary": "When dependency locks or product dependencies change, the selected dependency commits must each have their own passed check report at the exact commit and trusted ruleset SHA; a green record for another SHA never satisfies the check, and a missing record requires a fresh check."
+    },
+    {
+      "id": "O01",
+      "title": "Performance observation (optional)",
+      "tier": "optional",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Optional performance report validation against registered p95 and peak-memory thresholds; configured per repository as error, warn or off. Only this optional observation is affected."
+    },
+    {
+      "id": "O02",
+      "title": "Extended sample validation (optional)",
+      "tier": "optional",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Optional validation of an extended sample manifest (schema, existence, size and sha256); configured per repository as error, warn or off. Only this optional sample set is affected."
+    }
+  ],
+  "license_policy": {
+    "allowed_licenses": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "CC-BY-SA-4.0",
+      "MIT",
+      "Apache-2.0",
+      "public-domain",
+      "IETF-Trust",
+      "W3C-Test-Suite"
+    ],
+    "non_spdx_licenses": [
+      "IETF-Trust",
+      "W3C-Test-Suite"
+    ],
+    "unknown_license_allowed_redistribution": [
+      "local-only"
+    ],
+    "redistributions": [
+      "redistributable",
+      "local-only",
+      "hash-only"
+    ],
+    "require_path_when": [
+      "redistributable"
+    ],
+    "verify_path_when_present": true,
+    "ignore_reverse_files": [
+      "manifest.json",
+      "manifest.generated.json",
+      "PROVENANCE.json"
+    ]
+  },
+  "corpus_policy": {
+    "acceptable_negative_categories": [
+      "format",
+      "corrupt",
+      "damaged",
+      "container",
+      "encoding",
+      "invalid",
+      "parse",
+      "truncated",
+      "negative",
+      "unsupported-format-feature"
+    ],
+    "incomplete_result_categories": [
+      "unsupported",
+      "internal",
+      "resource",
+      "crash",
+      "timeout"
+    ],
+    "require_error_category_for_negatives": true,
+    "provider_coverage_required": true,
+    "reverse_file_check": true
+  },
+  "internal_material": {
+    "patterns": [
+      {
+        "id": "internal-state-path",
+        "regex": "(?i)(?<![A-Za-z0-9_])\\.agent(?:[\\\\/]|\\b)",
+        "description": "reference to the local-only internal state directory"
+      },
+      {
+        "id": "local-windows-user-path",
+        "regex": "(?i)\\b[A-Za-z]:\\\\+(?:Users|Code|msys64|Strawberry)\\\\+",
+        "description": "local Windows absolute path"
+      },
+      {
+        "id": "local-windows-forward-path",
+        "regex": "(?i)\\b[A-Za-z]:/(?:Users|Code|msys64|Strawberry)/",
+        "description": "local Windows absolute path (forward slashes)"
+      },
+      {
+        "id": "local-wsl-path",
+        "regex": "(?i)/mnt/[a-z]/",
+        "description": "mounted local Windows path in WSL"
+      },
+      {
+        "id": "internal-planning-marker",
+        "regex": "仅限本机|不对外|内部执行版|内部资料|联合专项|总控\\s*lead",
+        "description": "internal planning marker"
+      }
+    ],
+    "exclude_paths": [
+      "src/quirewise_check/data/ruleset.json"
+    ],
+    "max_text_bytes": 1048576
+  },
+  "expected_transitions": []
+}

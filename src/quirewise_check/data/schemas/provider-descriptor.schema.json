@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:quirewise:schema:provider-descriptor",
+  "title": "Quirewise provider descriptor / capability matrix JSON",
+  "description": "JSON produced by qw_registry_describe_json() for schema_version 1.0: the only source of the published capability matrix (docs/plan/v0.4/PROVIDER_CONTRACT.md). The C descriptor struct QwProvider in provider.h is the authoring contract; this JSON is its projection.",
+  "$comment": "additionalProperties is true because descriptor fields are append-only. All fields in this schema are emitted by src/registry.c as of the first v0.4 commit.",
+  "type": "object",
+  "required": ["schema_version", "providers"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "providers": { "type": "array", "items": { "$ref": "#/$defs/provider" } }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "name": { "type": "string", "minLength": 1 },
+    "nameOrNull": { "type": ["string", "null"] },
+    "formatId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Canonical lowercase format id (e.g. \"pdf\", \"docx\", \"azw3\")."
+    },
+    "extensionName": {
+      "type": "string",
+      "pattern": "^\\.[a-z0-9]+$",
+      "description": "Leading dot + lowercase extension; the registry matches case-insensitively."
+    },
+    "view": { "enum": ["flow", "fixed", "presentation", "sheet"] },
+    "feature": { "enum": ["text", "layout", "style", "table", "image", "link", "footnote", "formula", "metadata"] },
+    "tier": { "enum": ["T1", "T2", "T3", "unknown"] },
+    "quality": { "enum": ["A", "B", "C", "unknown"] },
+    "repairLevel": { "enum": ["R1", "R2", "R3"] },
+
+    "provider": {
+      "type": "object",
+      "required": ["id", "version", "formats", "extensions", "read", "write", "limits", "magic", "conformance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "version": { "$ref": "#/$defs/name" },
+        "formats": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/formatId" } },
+        "extensions": { "type": "array", "items": { "$ref": "#/$defs/extension" } },
+        "read": { "$ref": "#/$defs/read" },
+        "write": { "$ref": "#/$defs/write" },
+        "limits": { "$ref": "#/$defs/limits" },
+        "magic": { "type": "array", "items": { "$ref": "#/$defs/magic" } },
+        "conformance": { "$ref": "#/$defs/conformance" }
+      },
+      "additionalProperties": true
+    },
+    "extension": {
+      "type": "object",
+      "required": ["extension", "format"],
+      "properties": {
+        "extension": { "$ref": "#/$defs/extensionName" },
+        "format": { "$ref": "#/$defs/formatId" }
+      },
+      "additionalProperties": true
+    },
+    "read": {
+      "type": "object",
+      "required": ["views", "tier", "quality", "repair"],
+      "properties": {
+        "views": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/view" } },
+        "tier": { "$ref": "#/$defs/tier" },
+        "quality": { "$ref": "#/$defs/quality" },
+        "repair": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/repairLevel" } }
+      },
+      "additionalProperties": true
+    },
+    "write": {
+      "type": "object",
+      "required": ["targets", "accepts", "native_views", "preserves", "tier", "quality"],
+      "properties": {
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/formatId" } },
+        "accepts": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/view" } },
+        "native_views": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/view" } },
+        "preserves": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/feature" } },
+        "tier": { "$ref": "#/$defs/tier" },
+        "quality": { "$ref": "#/$defs/quality" }
+      },
+      "additionalProperties": true
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "max_bytes",
+        "max_pages",
+        "max_blocks",
+        "max_depth",
+        "max_inflate_ratio",
+        "max_memory"
+      ],
+      "properties": {
+        "max_bytes": { "type": "integer", "minimum": 0 },
+        "max_pages": { "type": "integer", "minimum": 0 },
+        "max_blocks": { "type": "integer", "minimum": 0 },
+        "max_depth": { "type": "integer", "minimum": 0 },
+        "max_inflate_ratio": { "type": "integer", "minimum": 0 },
+        "max_memory": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "conformance": {
+      "type": "object",
+      "required": ["corpus", "oracle", "report"],
+      "properties": {
+        "corpus": { "$ref": "#/$defs/nameOrNull" },
+        "oracle": { "type": "array", "items": { "$ref": "#/$defs/nameOrNull" } },
+        "report": { "$ref": "#/$defs/nameOrNull" }
+      },
+      "additionalProperties": true
+    },
+    "magic": {
+      "type": "object",
+      "required": ["format", "offset", "length", "confidence", "hex"],
+      "properties": {
+        "format": { "$ref": "#/$defs/formatId" },
+        "offset": { "type": "integer", "minimum": 0 },
+        "length": { "type": "integer", "minimum": 1 },
+        "confidence": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "hex": { "type": "string", "pattern": "^([0-9a-f]{2})+$" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

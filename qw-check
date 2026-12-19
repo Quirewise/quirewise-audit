@@ -1,0 +1,9 @@
+#!/bin/sh
+# Unified launcher for quirewise-check (POSIX). No external dependencies are
+# installed; schema validation additionally requires the optional jsonschema
+# package and fails closed when it is absent.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec "${PYTHON:-python3}" -m quirewise_check "$@"

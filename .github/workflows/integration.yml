@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - integration.json
-      - checkout_integration.py
+      - src/quirewise_check/data/integration.json
+      - scripts/checkout_integration.py
       - .github/workflows/integration.yml
 permissions:
   contents: read
@@ -16,11 +16,20 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 checkout_integration.py
-      - run: python3 audit.py --workspace integration
-      - name: Check the conformance corpus
-        working-directory: integration/quirewise-conformance
-        run: python3 tools/audit_corpus.py --manifest corpus/manifest.json --report ../../reports/corpus.json
+      - run: PYTHONPATH=src python3 scripts/checkout_integration.py
+      - name: Compare combined public candidates against the reviewed baseline
+        run: PYTHONPATH=src python3 -m quirewise_check workspace --workspace integration --out reports/workspace
+      - name: Validate the conformance corpus manifest, schema and license policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install jsonschema
+          python3 scripts/collect_corpus.py integration corpus
+          PYTHONPATH=src python3 -m quirewise_check corpus \
+            --manifest corpus/manifest.json \
+            --schema-dir integration/quirewise-core/schema \
+            --corpus-root corpus \
+            --mode artifacts --package conformance --out reports/corpus
       - name: Build the candidate parser and SDK with their public dependencies
         shell: bash
         run: |

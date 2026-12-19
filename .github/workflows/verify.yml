@@ -1,4 +1,4 @@
-name: Audit verification
+name: Quirewise check verification
 on:
   push:
   pull_request:
@@ -14,8 +14,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: clang-18 --version && cmake --version
-      - run: python3 -m unittest -v
+      - run: clang-18 --version && cmake --version && python3 --version
+      - run: pip install jsonschema
+      - run: PYTHONPATH=src python3 -m unittest discover -s tests -v
   public-workspace:
     if: github.event_name != 'pull_request'
     needs: tests
@@ -25,7 +26,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 audit.py --workspace public-checkouts --fetch
+      - run: PYTHONPATH=src python3 -m quirewise_check workspace --workspace public-checkouts --fetch --out reports/workspace
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -1,110 +1,427 @@
-name: Quirewise mechanical audit
+name: Quirewise check
 on:
   workflow_call:
+    inputs:
+      phase:
+        description: Check phase (merge, release, dependency-upgrade)
+        type: string
+        default: merge
+      config_path:
+        description: Caller repository configuration path
+        type: string
+        default: .github/qw-check.json
+      tag_target:
+        description: Release tag target commit (release phase)
+        type: string
+        default: ""
+      artifact_manifest:
+        description: Release artifact manifest path within the caller checkout (release phase)
+        type: string
+        default: ""
+      abi_evidence:
+        description: Release ABI evidence path within the caller checkout (release phase)
+        type: string
+        default: ""
+      dependency_artifact:
+        description: Optional artifact name containing dependency check reports (dependency-upgrade phase)
+        type: string
+        default: ""
 permissions:
   contents: read
 jobs:
-  mechanical-audit:
-    runs-on: ubuntu-latest
+  plan:
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      base: ${{ steps.base.outputs.base }}
+      native: ${{ steps.plan.outputs.native }}
+      corpus: ${{ steps.plan.outputs.corpus }}
+      capability: ${{ steps.plan.outputs.capability }}
+      corpus_mode: ${{ steps.plan.outputs.corpus_mode }}
     steps:
-      - name: Fetch caller and base history
+      - name: Validate trusted tool pin
+        env:
+          QUIREWISE_CHECK_SHA: ${{ vars.QUIREWISE_CHECK_SHA }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "${QUIREWISE_CHECK_SHA:-}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::QUIREWISE_CHECK_SHA must be a full 40-hex commit"
+            exit 1
+          fi
+      - name: Check out caller
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: candidate
           fetch-depth: 0
           persist-credentials: false
-      - name: Fetch reviewed policy and scanner
+      - name: Check out pinned tool
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: Quirewise/quirewise-audit
-          ref: a87821701ad1c4e96decb6b2d526a0b17f9a748c
-          path: auditor
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
           persist-credentials: false
-      - name: Compare with target and resolve downstream imports
+      - name: Verify tool checkout and resolve base
+        id: base
         shell: bash
         env:
+          QUIREWISE_CHECK_SHA: ${{ vars.QUIREWISE_CHECK_SHA }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           BEFORE: ${{ github.event.before }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          package="${GITHUB_REPOSITORY##*/}"
+          actual=$(git -C tool rev-parse HEAD)
+          if [[ "$actual" != "$QUIREWISE_CHECK_SHA" ]]; then
+            echo "::error::tool checkout HEAD does not match QUIREWISE_CHECK_SHA"
+            exit 1
+          fi
           base="${PR_BASE:-${BEFORE:-}}"
           if [[ -z "$base" || "$base" == 0000000000000000000000000000000000000000 ]]; then
             base=$(git -C candidate merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH")
           fi
-          python3 auditor/audit.py --repo candidate --package "${package#quirewise-}" --base "$base"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Resolve required checks
+        id: plan
+        shell: bash
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          package="${package#quirewise-}"
+          PYTHONPATH=tool/src python3 -m quirewise_check plan \
+            --package "$package" --phase "$PHASE" \
+            --config "candidate/$CONFIG_PATH" --out plan
+          echo "native=$(jq -r '.flags.has_native_code' plan/plan.json)" >> "$GITHUB_OUTPUT"
+          echo "corpus=$(jq -r '.flags.corpus_required' plan/plan.json)" >> "$GITHUB_OUTPUT"
+          echo "capability=$(jq -r '.flags.capability_matrix_required' plan/plan.json)" >> "$GITHUB_OUTPUT"
+          echo "corpus_mode=$(jq -r '.flags.corpus_mode' plan/plan.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: mechanical-audit
-          path: reports/
+          name: plan
+          path: plan/
           if-no-files-found: error
-  runtime-leaks:
+
+  mechanical-audit:
+    needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 10
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out pinned tool
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
+          persist-credentials: false
+      - name: Run static audit job
+        shell: bash
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+          BASE: ${{ needs.plan.outputs.base }}
+          QUIREWISE_CHECK_SHA: ${{ vars.QUIREWISE_CHECK_SHA }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          package="${package#quirewise-}"
+          test "$(git -C tool rev-parse HEAD)" = "$QUIREWISE_CHECK_SHA"
+          PYTHONPATH=tool/src python3 -m quirewise_check check \
+            --repo candidate --package "$package" --phase "$PHASE" \
+            --candidate "$GITHUB_SHA" --base "$BASE" \
+            --config "candidate/$CONFIG_PATH" --out reports/static
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: static-report
+          path: reports/static/
+          if-no-files-found: ignore
+
+  cleanliness:
+    needs: plan
+    if: needs.plan.outputs.native == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out pinned tool
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
+          persist-credentials: false
+      - name: Run dead-code and build-coverage job
+        shell: bash
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+          BASE: ${{ needs.plan.outputs.base }}
+          QUIREWISE_CHECK_SHA: ${{ vars.QUIREWISE_CHECK_SHA }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          package="${package#quirewise-}"
+          test "$(git -C tool rev-parse HEAD)" = "$QUIREWISE_CHECK_SHA"
+          PYTHONPATH=tool/src python3 -m quirewise_check cleanliness \
+            --package "$package" --candidate candidate --base "$BASE" --phase "$PHASE" \
+            --config "candidate/$CONFIG_PATH" --out reports/cleanliness
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cleanliness-report
+          path: reports/cleanliness/
+          if-no-files-found: ignore
+
+  runtime-leaks:
+    needs: plan
+    if: needs.plan.outputs.native == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - name: Check out caller
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: candidate
           persist-credentials: false
-      - name: Check out pinned leak harness
+      - name: Check out pinned tool
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: Quirewise/quirewise-audit
-          ref: a87821701ad1c4e96decb6b2d526a0b17f9a748c
-          path: auditor
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
           persist-credentials: false
-      - name: Verify LeakSanitizer and run caller tests
+      - name: Run native leak job
         shell: bash
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+          QUIREWISE_CHECK_SHA: ${{ vars.QUIREWISE_CHECK_SHA }}
         run: |
           set -euo pipefail
           package="${GITHUB_REPOSITORY##*/}"
-          python3 auditor/runtime.py --candidate candidate --package "${package#quirewise-}"
+          package="${package#quirewise-}"
+          test "$(git -C tool rev-parse HEAD)" = "$QUIREWISE_CHECK_SHA"
+          PYTHONPATH=tool/src python3 -m quirewise_check runtime \
+            --package "$package" --candidate candidate --phase "$PHASE" \
+            --config "candidate/$CONFIG_PATH" --out reports/runtime
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: runtime-leaks
-          path: leak-results/
-          if-no-files-found: error
-          retention-days: 14
-  cleanliness:
+          name: runtime-report
+          path: reports/runtime/
+          if-no-files-found: ignore
+
+  corpus:
+    needs: plan
+    if: needs.plan.outputs.corpus == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
-      - name: Check out caller and base history
+      - name: Check out caller
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: candidate
           fetch-depth: 0
           persist-credentials: false
-      - name: Check out pinned cleanliness scanner
+      - name: Check out pinned tool
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: Quirewise/quirewise-audit
-          ref: a87821701ad1c4e96decb6b2d526a0b17f9a748c
-          path: auditor
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
           persist-credentials: false
-      - name: Compare dead branches, unused code and build coverage
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: plan
+          path: plan
+      - name: Run corpus and protocol validation
         shell: bash
         env:
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          BEFORE: ${{ github.event.before }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+          CORPUS_MODE: ${{ needs.plan.outputs.corpus_mode }}
         run: |
           set -euo pipefail
           package="${GITHUB_REPOSITORY##*/}"
-          base="${PR_BASE:-${BEFORE:-}}"
-          if [[ -z "$base" || "$base" == 0000000000000000000000000000000000000000 ]]; then
-            base=$(git -C candidate merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH")
-          fi
-          python3 auditor/cleanliness.py --candidate candidate --package "${package#quirewise-}" --base "$base"
+          package="${package#quirewise-}"
+          test -n "$CORPUS_MODE"
+          manifest=$(jq -r '.artifacts.corpus_manifest // empty' plan/plan.json)
+          provider=$(jq -r '.artifacts.provider_descriptor // empty' plan/plan.json)
+          schema_dir=$(jq -r '.artifacts.schema_dir // empty' plan/plan.json)
+          observed=$(jq -r '.artifacts.observed_results // empty' plan/plan.json)
+          corpus_root=$(jq -r '.artifacts.corpus_root // empty' plan/plan.json)
+          test -n "$manifest"
+          args=(corpus --manifest "candidate/$manifest" --phase "$PHASE" --package "$package"
+                --candidate-sha "$GITHUB_SHA" --config "candidate/$CONFIG_PATH"
+                --out reports/corpus --mode "$CORPUS_MODE")
+          if [[ -n "$provider" ]]; then args+=(--provider "candidate/$provider"); fi
+          if [[ -n "$schema_dir" ]]; then args+=(--schema-dir "candidate/$schema_dir"); fi
+          if [[ -n "$observed" ]]; then args+=(--observed "candidate/$observed"); fi
+          if [[ -n "$corpus_root" ]]; then args+=(--corpus-root "candidate/$corpus_root"); fi
+          PYTHONPATH=tool/src python3 -m quirewise_check "${args[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: cleanliness
-          path: cleanliness-results/
-          if-no-files-found: error
-          retention-days: 14
+          name: corpus-report
+          path: reports/corpus/
+          if-no-files-found: ignore
+
+  capability:
+    needs: plan
+    if: needs.plan.outputs.capability == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out pinned tool
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: plan
+          path: plan
+      - name: Run capability matrix validation
+        shell: bash
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          package="${package#quirewise-}"
+          matrix=$(jq -r '.artifacts.capability_matrix // empty' plan/plan.json)
+          manifest=$(jq -r '.artifacts.corpus_manifest // empty' plan/plan.json)
+          test -n "$matrix"
+          args=(capability --matrix "candidate/$matrix" --phase "$PHASE" --package "$package"
+                --candidate-sha "$GITHUB_SHA" --config "candidate/$CONFIG_PATH"
+                --out reports/capability)
+          if [[ -n "$manifest" ]]; then args+=(--corpus-manifest "candidate/$manifest"); fi
+          PYTHONPATH=tool/src python3 -m quirewise_check "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: capability-report
+          path: reports/capability/
+          if-no-files-found: ignore
+
+  gate:
+    needs: [plan, mechanical-audit, cleanliness, runtime-leaks, corpus, capability]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out caller
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out pinned tool
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Quirewise/quirewise-check
+          ref: ${{ vars.QUIREWISE_CHECK_SHA }}
+          path: tool
+          persist-credentials: false
+      - name: Download static report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: static-report
+          path: reports/static
+      - name: Download cleanliness report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: cleanliness-report
+          path: reports/cleanliness
+      - name: Download runtime report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: runtime-report
+          path: reports/runtime
+      - name: Download corpus report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: corpus-report
+          path: reports/corpus
+      - name: Download capability report
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: capability-report
+          path: reports/capability
+      - name: Download optional dependency check reports
+        if: inputs.dependency_artifact != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          name: ${{ inputs.dependency_artifact }}
+          path: deps
+      - name: Aggregate required reports and contract checks
+        shell: bash
+        env:
+          CONFIG_PATH: ${{ inputs.config_path }}
+          PHASE: ${{ inputs.phase }}
+          BASE: ${{ needs.plan.outputs.base }}
+          TAG_TARGET: ${{ inputs.tag_target }}
+          ARTIFACT_MANIFEST: ${{ inputs.artifact_manifest }}
+          ABI_EVIDENCE: ${{ inputs.abi_evidence }}
+          QUIREWISE_CHECK_SHA: ${{ vars.QUIREWISE_CHECK_SHA }}
+        run: |
+          set -euo pipefail
+          package="${GITHUB_REPOSITORY##*/}"
+          package="${package#quirewise-}"
+          args=(gate --phase "$PHASE" --package "$package" --candidate "$GITHUB_SHA"
+                --config "candidate/$CONFIG_PATH" --tool-repo tool
+                --public-artifacts reports --out reports/gate)
+          if [[ -n "${BASE:-}" ]]; then args+=(--base "$BASE"); fi
+          reports=()
+          for report in reports/static/report.json reports/cleanliness/report.json \
+                        reports/runtime/report.json reports/corpus/report.json \
+                        reports/capability/report.json; do
+            if [[ -f "$report" ]]; then reports+=("$report"); fi
+          done
+          if [[ ${#reports[@]} -gt 0 ]]; then args+=(--reports "${reports[@]}"); fi
+          if [[ -d deps ]]; then
+            while IFS= read -r dependency_report; do
+              args+=(--dependency-report "$dependency_report")
+            done < <(find deps -type f -name '*.json' | sort)
+          fi
+          if [[ -n "${TAG_TARGET:-}" ]]; then args+=(--tag-target "$TAG_TARGET"); fi
+          if [[ -n "${ARTIFACT_MANIFEST:-}" ]]; then args+=(--artifact-manifest "candidate/$ARTIFACT_MANIFEST"); fi
+          if [[ -n "${ABI_EVIDENCE:-}" ]]; then args+=(--abi-evidence "candidate/$ABI_EVIDENCE"); fi
+          PYTHONPATH=tool/src python3 -m quirewise_check "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: check-gate
+          path: reports/gate/
+          if-no-files-found: ignore
