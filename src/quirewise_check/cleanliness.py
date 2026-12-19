@@ -96,11 +96,9 @@ def probe(cc):
 def compile_units(name, src, build, libraries, cc, tracked, add, policy, lock):
     opts = ['-DCMAKE_BUILD_TYPE=Debug', '-DBUILD_TESTING=ON', '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
             '-DCMAKE_C_COMPILER=%s' % cc]
-    if name == 'dist':
-        opts.extend(['-DQUIREWISE_WORKSPACE=%s' % libraries.parent, '-DQUIREWISE_FLAVOR=full'])
-    else:
-        opts.extend(runtime_mod.source_options(libraries, sorted(runtime_mod.dependencies(name, policy, lock))))
-    sp.run(['cmake', '-G', 'Unix Makefiles', '-S', src / 'build' if name == 'dist' else src,
+    opts.append('-DCMAKE_PREFIX_PATH=%s' % (libraries.parent / 'prefix'))
+    opts.extend(runtime_mod.source_options(libraries, sorted(runtime_mod.dependencies(name, policy, lock))))
+    sp.run(['cmake', '-G', 'Unix Makefiles', '-S', src,
             '-B', build, *opts], check=True, timeout=240)
     database = json.loads((build / 'compile_commands.json').read_bytes())
     covered, included = set(), set()
@@ -212,6 +210,7 @@ def _audit(args, scratch, report, policy, lock):
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(4) as pool:
             list(pool.map(lambda d: runtime_mod.fetch(libraries, d, lock), deps))
+        runtime_mod.install_providers(libraries, deps, ['-DCMAKE_C_COMPILER=%s' % args.cc])
     previous = scan(args.package, repo, base, scratch / 'base', args.cc, policy, lock)
     current = scan(args.package, repo, head, scratch / 'head', args.cc, policy, lock)
     report['failures'] = compare(previous, current)

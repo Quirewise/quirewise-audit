@@ -231,6 +231,22 @@ def verdict(result, leaks, errors):
     return 'passed'
 
 
+def install_providers(root, deps, options):
+    scratch = root.parent
+    # HEIF and its providers export installed CMake packages.
+    prefix = scratch / 'prefix'
+    for dep in ('av1', 'hevc', 'heif'):
+        if dep not in deps:
+            continue
+        dep_build = scratch / ('build-' + dep)
+        sp.run(['cmake', '-S', root / ('quirewise-' + dep), '-B', dep_build,
+                *options, '-DBUILD_TESTING=OFF', '-DCMAKE_PREFIX_PATH=%s' % prefix],
+               check=True)
+        sp.run(['cmake', '--build', dep_build, '--parallel', '3'], check=True)
+        sp.run(['cmake', '--install', dep_build, '--prefix', prefix], check=True)
+    return prefix
+
+
 def audit(name, candidate, out, scratch, result, cc, policy=None, lock=None):
     policy = _policy(policy)
     lock = _lock(lock)
@@ -256,17 +272,7 @@ def audit(name, candidate, out, scratch, result, cc, policy=None, lock=None):
     if name == 'cli':
         options += ['-DQUIREWISE_LIBRARIES_DIR=%s' % root,
                     '-DQUIREWISE_CORE_SCHEMA_DIR=%s/quirewise-core/schema' % root]
-    # HEIF and its providers export installed CMake packages.
-    prefix = scratch / 'prefix'
-    for dep in ('av1', 'hevc', 'heif'):
-        if dep not in deps:
-            continue
-        dep_build = scratch / ('build-' + dep)
-        sp.run(['cmake', '-S', root / ('quirewise-' + dep), '-B', dep_build,
-                *options[:6], '-DBUILD_TESTING=OFF', '-DCMAKE_PREFIX_PATH=%s' % prefix],
-               check=True)
-        sp.run(['cmake', '--build', dep_build, '--parallel', '3'], check=True)
-        sp.run(['cmake', '--install', dep_build, '--prefix', prefix], check=True)
+    prefix = install_providers(root, deps, options[:7])
     options.append('-DCMAKE_PREFIX_PATH=%s' % prefix)
     result['stage'] = 'configure'
     sp.run(['cmake', '-G', 'Unix Makefiles', '-S', src, '-B', build, *options], check=True)
@@ -310,7 +316,7 @@ def run_runtime(package, candidate, out_dir, ruleset_path=None, baseline_path=No
         head_sha = audit_engine.git(repo_path, 'rev-parse', '--verify', '--end-of-options', 'HEAD^{commit}').decode().strip()
     except Exception:
         head_sha = candidate_sha or "unbound"
-    out = Path(out_dir) if out_dir else Path(tempfile.mkdtemp(prefix='qw-runtime-out-'))
+    out = Path(out_dir).resolve() if out_dir else Path(tempfile.mkdtemp(prefix='qw-runtime-out-'))
     out.mkdir(parents=True, exist_ok=True)
 
     def finish(status, findings=None, code=None, detail=None, executed=True):

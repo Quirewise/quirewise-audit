@@ -213,6 +213,14 @@ class RuntimeAudit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 stage_fixtures("cli", Path("/nonexistent"), {})
 
+    def test_relative_report_path(self):
+        from quirewise_check.runtime import run_runtime
+        with tempfile.TemporaryDirectory(dir=".") as tmp:
+            out = Path(tmp).resolve().relative_to(Path.cwd()) / "reports"
+            with patch("quirewise_check.runtime.audit") as check:
+                run_runtime("types", Path.cwd(), out)
+            self.assertEqual(check.call_args.args[2], out.resolve())
+
     def test_verdict(self):
         self.assertEqual(verdict({"ctest_exit": 0}, [], []), "passed")
         self.assertEqual(verdict({"ctest_exit": 8}, [], []), "tests failed")
