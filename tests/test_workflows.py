@@ -9,6 +9,13 @@ class WorkflowWiring(unittest.TestCase):
     def read(self, relative):
         return (ROOT / relative).read_text(encoding="utf-8")
 
+    def test_caller_local_context_is_bound_to_the_private_caller(self):
+        text = self.read(".github/workflows/audit.yml")
+        self.assertIn('context=public', text)
+        self.assertIn('if [[ "$GITHUB_REPOSITORY" == "Quirewise/quirewise-pdg" ]]; then', text)
+        self.assertIn('context=caller-local', text)
+        self.assertIn('--execution-context "$context"', text)
+
     def test_reusable_workflow_uses_canonical_repo_and_pin(self):
         text = self.read(".github/workflows/audit.yml")
         self.assertIn("workflow_call:", text)

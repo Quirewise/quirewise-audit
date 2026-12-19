@@ -136,7 +136,12 @@ jobs:
           package="${GITHUB_REPOSITORY##*/}"
           package="${package#quirewise-}"
           test "$(git -C tool rev-parse HEAD)" = "$QUIREWISE_CHECK_SHA"
+          context=public
+          if [[ "$GITHUB_REPOSITORY" == "Quirewise/quirewise-pdg" ]]; then
+            context=caller-local
+          fi
           PYTHONPATH=tool/src python3 -m quirewise_check check \
+            --execution-context "$context" \
             --repo candidate --package "$package" --phase "$PHASE" \
             --candidate "$GITHUB_SHA" --base "$BASE" \
             --config "candidate/$CONFIG_PATH" --out reports/static
