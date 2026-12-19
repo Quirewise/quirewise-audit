@@ -25,7 +25,7 @@
     },
     "ir": {
       "repo": "quirewise-ir",
-      "sha": "b848a7a2a2f353e1c91a40c8661eb59f9313f7f5",
+      "sha": "7d16b1da12b2d6447624787eef590e53a4c90a1d",
       "exports": [
         "quirewise/ir/binary.h",
         "quirewise/ir/ir.h",
@@ -62,7 +62,7 @@
     },
     "image-sdk": {
       "repo": "quirewise-image-sdk",
-      "sha": "bd210c76b31567d7b96d60116891764211665b9e",
+      "sha": "9fca67619174ed94f624aad463fa885c9d9cd879",
       "exports": [
         "quirewise/image_sdk/qwi.h"
       ]
