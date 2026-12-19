@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Public header exports of standalone packages, pinned to reviewed source revisions. Standalone IR is outside the product integration lock.",
+  "note": "Reviewed public exports snapshot for registered non-baseline repositories. Refresh with scripts/refresh_peer_exports.py when peer public headers change; the gate binds this snapshot SHA together with the ruleset.",
   "packages": {
     "av1": {
       "repo": "quirewise-av1",
@@ -58,6 +58,13 @@
       "sha": "f02caac59504f9b7f7f194beb75a094b153658cb",
       "exports": [
         "quirewise/webp/webp.h"
+      ]
+    },
+    "image-sdk": {
+      "repo": "quirewise-image-sdk",
+      "sha": "bd210c76b31567d7b96d60116891764211665b9e",
+      "exports": [
+        "quirewise/image_sdk/qwi.h"
       ]
     }
   }

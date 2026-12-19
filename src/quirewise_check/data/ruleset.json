@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "quirewise-check-ruleset",
-  "version": "2026.12.19.1",
+  "version": "2026.12.19.2",
   "description": "Quirewise merge, release and dependency upgrade checks for the published libraries, SDK and command line tools.",
   "phases": [
     "merge",
@@ -25,7 +25,8 @@
     "pdfrender": "pdf_render",
     "pdfraster": "pdf_raster",
     "hevcstatic": "hevc",
-    "heifstatic": "heif"
+    "heifstatic": "heif",
+    "imageir": "image"
   },
   "allowed": {
     "types": [],
@@ -88,6 +89,7 @@
       "deflate",
       "heif",
       "hevc",
+      "ir",
       "jp2",
       "jpeg",
       "jxl",
@@ -103,6 +105,7 @@
       "core",
       "crypto",
       "deflate",
+      "ir",
       "jbig2",
       "jp2",
       "jpeg",
@@ -208,7 +211,13 @@
       "hevc"
     ],
     "pixel": [],
-    "ir": []
+    "ir": [],
+    "image-sdk": [],
+    "image_sdk": [
+      "image",
+      "ir",
+      "pixel"
+    ]
   },
   "external": [
     "pdg"
@@ -224,6 +233,9 @@
       "view": "pdf_view",
       "render": "pdf_render",
       "raster": "pdf_raster"
+    },
+    "image-sdk": {
+      "native": "image_sdk"
     }
   },
   "repositories": {
@@ -369,7 +381,36 @@
       "visibility": "public",
       "has_native_code": true,
       "baseline_package": true,
-      "public_context": true
+      "public_context": true,
+      "edit_project": {
+        "name": "pdf-edit-project",
+        "header": "include/quirewise/pdf/pdf_edit.h",
+        "cmake_option": "QUIREWISE_PDF_BUILD_EDIT",
+        "target": "Quirewise::PdfEdit",
+        "api": [
+          "qw_pdf_edit_save_project",
+          "qw_pdf_edit_open_project"
+        ],
+        "format": {
+          "magic": "QWPED3B",
+          "version": 1,
+          "header_size": 80,
+          "footer_size": 64,
+          "event_header_size": 32,
+          "endian_marker": 16909060,
+          "max_events": 1000000,
+          "max_size": 1073741824
+        },
+        "error_codes": {
+          "QW_PDF_EDIT_PROJECT_ERROR_BAD_MAGIC": "pdf/edit_project_bad_magic",
+          "QW_PDF_EDIT_PROJECT_ERROR_UNSUPPORTED_VERSION": "pdf/edit_project_unsupported_version",
+          "QW_PDF_EDIT_PROJECT_ERROR_UNSUPPORTED_ABI": "pdf/edit_project_unsupported_abi",
+          "QW_PDF_EDIT_PROJECT_ERROR_TRUNCATED": "pdf/edit_project_truncated",
+          "QW_PDF_EDIT_PROJECT_ERROR_CORRUPT": "pdf/edit_project_corrupt",
+          "QW_PDF_EDIT_PROJECT_ERROR_LIMIT": "pdf/edit_project_limit",
+          "QW_PDF_EDIT_PROJECT_ERROR_INVALID_EVENT": "pdf/edit_project_invalid_event"
+        }
+      }
     },
     "png": {
       "repo": "quirewise-png",
@@ -518,6 +559,15 @@
       "has_native_code": true,
       "baseline_package": false,
       "public_context": true
+    },
+    "image-sdk": {
+      "repo": "quirewise-image-sdk",
+      "product_type": "sdk",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true,
+      "release_abi_required": true
     }
   },
   "peer_exports": "peer-exports.json",
@@ -533,7 +583,8 @@
         "P05",
         "P12",
         "P13",
-        "P14"
+        "P14",
+        "P19"
       ],
       "required_for": {
         "merge": true,
@@ -657,7 +708,7 @@
         "release",
         "dependency-upgrade"
       ],
-      "summary": "Read tracked Git objects only; UTF-8 and supported modes; reject empty scans, missing repositories or revisions and unsupported source modes; >800 lines reports as large, >1500 lines or >96 KiB fails; historical overages may only shrink per path and metric; new or moved paths use the standard limits."
+      "summary": "Read tracked Git objects only; UTF-8 and supported modes; reject empty scans, missing repositories or revisions and unsupported source modes; >800 lines reports as large, >1500 lines or >96 KiB fails; historical overages may only shrink per path and metric; new or moved paths use the standard limits unless an explicit reviewed overage_allowances cap covers that path, never an automatic or global increase."
     },
     {
       "id": "P02",
@@ -696,7 +747,7 @@
         "release",
         "dependency-upgrade"
       ],
-      "summary": "Dependencies must stay inside the reviewed allowed matrix; cycles, forbidden directions, escapes, inline C inclusion and missing headers used by consumers fail; codec and lower-level repositories must not depend on Image, PDF, SDK or CLI, and feature libraries must not depend on products. Standalone IR must match its package, ABI, header and protocol locks."
+      "summary": "Dependencies must stay inside the reviewed allowed matrix; cycles, forbidden directions, escapes, inline C inclusion and missing headers used by consumers fail; codec and lower-level repositories must not depend on Image, PDF, SDK or CLI, and feature libraries must not depend on products. Image/PDF may link IR only through their optional dialects and the public Image SDK may link Image/ImageIr, Ir and Pixel; IR remains a leaf. Standalone IR must match its package, ABI, header and protocol locks."
     },
     {
       "id": "P05",
@@ -836,7 +887,7 @@
         "release",
         "dependency-upgrade"
       ],
-      "summary": "The reviewed baseline is data with a recorded SHA; it is never refreshed automatically, and its package set must cover all registered public packages; shrinking historical overages is verified against the same baseline; negatives are maintained as executable tests."
+      "summary": "The reviewed baseline is data with a recorded SHA; it is never refreshed automatically, and its package set must cover all registered public packages; shrinking historical overages is verified against the same baseline; negatives are maintained as executable tests. Reviewed per-package baseline refreshes and explicit overage_allowances are separate reviewable changes."
     },
     {
       "id": "P15",
@@ -896,6 +947,19 @@
         "phase": "dependency-upgrade"
       },
       "summary": "When dependency locks or product dependencies change, the selected dependency commits must each have their own passed check report at the exact commit and trusted ruleset SHA; a green record for another SHA never satisfies the check, and a missing record requires a fresh check."
+    },
+    {
+      "id": "P19",
+      "title": "Edit-project wire contract and API lock",
+      "tier": "conditional",
+      "checker": "static",
+      "enforced": true,
+      "phases": [
+        "merge",
+        "release",
+        "dependency-upgrade"
+      ],
+      "summary": "Packages declaring an edit_project contract must keep the reviewed public header API, default-OFF build option, target and wire-format constants/error codes. Changing an edit project format requires a reviewed ruleset change; a declared contract that cannot be read or diverges fails. Packages without a declared contract pass with zero contracts."
     },
     {
       "id": "O01",
@@ -1014,5 +1078,39 @@
     ],
     "max_text_bytes": 1048576
   },
-  "expected_transitions": []
+  "expected_transitions": [],
+  "overage_allowances": {
+    "pdf": {
+      "src/pdf_edit.c": [
+        4179,
+        169761
+      ],
+      "src/pdf_write.c": [
+        1606,
+        61465
+      ],
+      "tests/pdf_edit_d3_test.c": [
+        3632,
+        160475
+      ],
+      "tests/pdf_edit_project_test.c": [
+        2813,
+        121315
+      ],
+      "tests/pdf_edit_test.c": [
+        2083,
+        93940
+      ],
+      "tests/pdf_edit_text_test.c": [
+        2692,
+        121928
+      ]
+    },
+    "image-sdk": {
+      "native/src/qwi_project.c": [
+        1863,
+        78374
+      ]
+    }
+  }
 }

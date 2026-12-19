@@ -78,12 +78,16 @@ def links(text, domain, policy):
         accepted = {"quirewise_" + domain,
                     "quirewise_" + domain + "_static",
                     "quirewise_" + domain + "_shared",
+                    "quirewise_" + domain + "_ir",
+                    "quirewise_" + domain + "_edit",
                     "quirewise" if domain == "cli" else "",
                     "quirewise_office_extras_impl" if domain == "office" else ""}
         if target not in accepted:
             continue
         for name in re.findall(r'\b(?:Quirewise::|quirewise_)(\w+)', args):
-            yield alias(name, policy)
+            name = alias(name, policy)
+            if name != domain:
+                yield name
 
 
 def scan(package, files, policy):
@@ -226,9 +230,11 @@ def compare(before, after, policy):
                 for key, n in now.items() if n > old.get(key, 0)]
     for pkg, repo in after.items():
         previous = before.get(pkg, {}).get("large", {})
+        allowances = policy.get("overage_allowances", {}).get(pkg, {})
         for path, values in repo["large"].items():
             for i, unit in enumerate(("lines", "bytes")):
-                cap = max(limit[unit], previous.get(path, [0, 0])[i])
+                allowance = allowances.get(path, [0, 0])[i]
+                cap = max(limit[unit], previous.get(path, [0, 0])[i], allowance)
                 if values[i] > cap:
                     failures.append("SIZE %s/%s %s %s > %s" % (pkg, path, values[i], unit, cap))
     return {

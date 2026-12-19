@@ -34,19 +34,28 @@ class StandaloneIr(unittest.TestCase):
         self.assertEqual(DEFAULT_SCHEMA_FILES["ir"], "ir-v1.schema.json")
         self.assertEqual(runtime.dependencies("ir", self.policy), set())
         for package in ("cli", "core", "pdf", "pdf-sdk", "image"):
-            self.assertNotIn("ir", runtime.dependencies(package, self.policy,
-                                                       {**runtime.LOCK, "ir": "a" * 40}))
-        self.assertNotIn("ir", runtime.LOCK)
+            if package == "core":
+                self.assertNotIn("ir", runtime.dependencies(package, self.policy, runtime.LOCK))
+            else:
+                # PDF/Image optional dialects and the new public Image SDK make
+                # IR a reviewed transitive product dependency for those callers.
+                self.assertIn("ir", runtime.dependencies(package, self.policy, runtime.LOCK))
+        self.assertIn("ir", runtime.LOCK)
+        self.assertIn("image-sdk", runtime.LOCK)
+        sdk_deps = runtime.dependencies("image-sdk", self.policy, runtime.LOCK)
+        self.assertTrue({"image", "ir", "pixel"} <= sdk_deps)
         self.assertFalse(self.check(self.files))
 
     def check(self, files):
         return ir_protocol.check_contract(files, self.rules.peer_exports["ir"], self.contract)
 
     def test_ir_dependency_is_forbidden(self):
-        for dependency in ("types", "core", "pdf", "image", "cli"):
-            src = ("target_link_libraries(quirewise_ir PRIVATE quirewise_" + dependency + ")")
+        for dependency in ("types", "core", "pdf", "image", "cli", "image-sdk"):
+            target = "quirewise_" + dependency.replace("-", "_")
+            page = dependency.replace("-", "_")
+            src = ("target_link_libraries(quirewise_ir PRIVATE " + target + ")")
             ir = audit_engine.scan("ir", [("CMakeLists.txt", src.encode())], self.policy)
-            self.assertIn("BOUNDARY ir -> " + dependency, audit_engine.graph({"ir": ir}, self.policy)[1])
+            self.assertIn("BOUNDARY ir -> " + page, audit_engine.graph({"ir": ir}, self.policy)[1])
 
     def test_missing_files_and_headers(self):
         for name in self.files:

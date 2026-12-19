@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .edit_project import valid_contract as valid_edit_project_contract
 from .ir_protocol import HEADERS, valid_contract
 from .paths import DEFAULT_BASELINE, DEFAULT_RULESET
 from .report import sha256_bytes, sha256_file
@@ -64,6 +65,7 @@ class Ruleset:
             "components": self.data["components"],
             "repositories": self.data["repositories"],
             "peer_exports": self.peer_exports,
+            "overage_allowances": self.data.get("overage_allowances", {}),
         }
 
     def report_metadata(self):
@@ -290,6 +292,21 @@ def validate_ruleset_data(data, baseline):
             raise RulesetError("RULESET_INVALID", "package %s has invalid visibility" % pkg)
         if "corpus_mode" in profile and profile["corpus_mode"] not in {"artifacts", "full"}:
             raise RulesetError("RULESET_INVALID", "package %s has invalid corpus_mode" % pkg)
+        if "edit_project" in profile and not valid_edit_project_contract(profile["edit_project"]):
+            raise RulesetError("RULESET_INVALID", "package %s has invalid edit_project contract" % pkg)
+    allowances = data.get("overage_allowances", {})
+    if not isinstance(allowances, dict):
+        raise RulesetError("RULESET_INVALID", "overage_allowances must be an object")
+    for pkg, paths in allowances.items():
+        if pkg not in registry or not isinstance(paths, dict):
+            raise RulesetError("RULESET_INVALID", "overage_allowances has invalid package %s" % pkg)
+        for path, caps in paths.items():
+            if (not isinstance(path, str) or not path or path.startswith("/")
+                    or ".." in path.split("/") or "\\" in path):
+                raise RulesetError("RULESET_INVALID", "overage_allowances has invalid path in %s" % pkg)
+            if (not isinstance(caps, list) or len(caps) != 2
+                    or not all(type(value) is int and value >= 0 for value in caps)):
+                raise RulesetError("RULESET_INVALID", "overage_allowances has invalid caps for %s/%s" % (pkg, path))
     if "peer_exports" in data and not isinstance(data["peer_exports"], str):
         raise RulesetError("RULESET_INVALID", "peer_exports must be a file name")
     for pkg, decision in (data.get("gate_rules", {}).items()):

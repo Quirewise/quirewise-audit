@@ -27,6 +27,18 @@ class RulesetAndConfig(unittest.TestCase):
             self.assertFalse(RULESET.repositories[name]["baseline_package"])
             self.assertIn(name, RULESET.allowed)
             self.assertIn(name, RULESET.peer_exports)
+        sdk = RULESET.repositories["image-sdk"]
+        self.assertEqual(sdk["repo"], "quirewise-image-sdk")
+        self.assertEqual(sdk["product_type"], "sdk")
+        self.assertTrue(sdk["has_native_code"])
+        self.assertFalse(sdk["baseline_package"])
+        self.assertTrue(sdk["release_abi_required"])
+        self.assertEqual(RULESET.allowed["image-sdk"], [])
+        self.assertEqual(RULESET.allowed["image_sdk"], ["image", "ir", "pixel"])
+        self.assertEqual(RULESET.data["components"]["image-sdk"], {"native": "image_sdk"})
+        self.assertIn("image-sdk", RULESET.peer_exports)
+        self.assertIn("ir", RULESET.allowed["pdf"])
+        self.assertIn("ir", RULESET.allowed["image"])
         self.assertEqual(RULESET.allowed["heif"], ["av1", "hevc"])
         self.assertEqual(RULESET.allowed["pixel"], [])
         self.assertEqual(RULESET.allowed["tiff"], ["ccitt", "deflate", "jpeg", "types"])
@@ -41,6 +53,37 @@ class RulesetAndConfig(unittest.TestCase):
                 self.assertEqual(RULESET.rules[rule_id]["tier"] in {"mandatory", "conditional"}, True)
         self.assertFalse(RULESET.rules["P06"]["enforced"])
         self.assertIn("P05", RULESET.job_rules("static"))
+        self.assertIn("P19", RULESET.job_rules("static"))
+        self.assertEqual(RULESET.rules["P19"]["checker"], "static")
+
+    def test_edit_project_contract_and_overage_allowances(self):
+        contract = RULESET.profile("pdf")["edit_project"]
+        self.assertEqual(contract["name"], "pdf-edit-project")
+        self.assertEqual(contract["header"], "include/quirewise/pdf/pdf_edit.h")
+        self.assertEqual(contract["cmake_option"], "QUIREWISE_PDF_BUILD_EDIT")
+        self.assertEqual(contract["format"]["magic"], "QWPED3B")
+        self.assertEqual(contract["format"]["version"], 1)
+        self.assertIn("qw_pdf_edit_save_project", contract["api"])
+        self.assertIn("qw_pdf_edit_open_project", contract["api"])
+        self.assertIn("pdf/edit_project_bad_magic", contract["error_codes"].values())
+        self.assertEqual(RULESET.policy()["overage_allowances"]["image-sdk"]["native/src/qwi_project.c"], [1863, 78374])
+        self.assertEqual(RULESET.policy()["overage_allowances"]["pdf"]["src/pdf_edit.c"], [4179, 169761])
+        self.assertEqual(RULESET.baseline["image"]["sha"], "1f0f155588a0e5f9db6ee516b5343186c041014c")
+
+    def test_invalid_edit_contract_or_allowance_rejected(self):
+        from quirewise_check.ruleset import RulesetError, validate_ruleset_data
+        import copy
+        for mutate in (
+            lambda d: d["repositories"]["pdf"]["edit_project"]["format"].__setitem__("version", 0),
+            lambda d: d["repositories"]["pdf"]["edit_project"].__setitem__("api", ["only_one"]),
+            lambda d: d["overage_allowances"].__setitem__("image-sdk", {"../escape.c": [1, 1]}),
+            lambda d: d["overage_allowances"]["image-sdk"].__setitem__("native/src/qwi_project.c", [1]),
+            lambda d: d["overage_allowances"].__setitem__("unregistered", {}),
+        ):
+            data = copy.deepcopy(RULESET.data)
+            mutate(data)
+            with self.assertRaises(RulesetError):
+                validate_ruleset_data(data, RULESET.baseline)
 
     def test_image_adapter_dependencies_and_reverse_boundaries(self):
         for dep in ("pixel", "heif", "webp", "jxl", "tiff", "av1", "hevc"):
@@ -151,6 +194,11 @@ class RulesetAndConfig(unittest.TestCase):
         plan = run_plan("types", "merge")
         self.assertEqual(plan["required_jobs"], ["static", "cleanliness", "runtime"])
         self.assertEqual(plan["exit_code"], 0)
+        sdk_plan = run_plan("image-sdk", "merge")
+        self.assertEqual(sdk_plan["required_jobs"], ["static", "cleanliness", "runtime"])
+        self.assertEqual(sdk_plan["profile"]["product_type"], "sdk")
+        self.assertTrue(sdk_plan["profile"]["release_abi_required"])
+        self.assertEqual(sdk_plan["exit_code"], 0)
         plan = run_plan("conformance", "merge")
         self.assertEqual(plan["required_jobs"], ["static", "corpus"])
         self.assertEqual(plan["flags"]["corpus_mode"], "artifacts")

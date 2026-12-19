@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from . import TOOL_NAME, __version__
-from . import audit_engine, ir_protocol
+from . import audit_engine, edit_project, ir_protocol
 from .config import config_exit_code, config_findings, report_config, resolve_config
 from .leaks import LeakScanError, scan_repo_tree
 from .report import (
@@ -325,6 +325,11 @@ def run_static_job(repo, package, phase, ruleset_path=None, baseline_path=None,
     if package == "ir":
         files = ir_protocol.discover(repo_path, after["sha"])
         failures.extend(ir_protocol.check_contract(files, after["exports"], profile["protocol"]))
+    edit_contract = profile.get("edit_project")
+    edit_errors = []
+    if edit_contract:
+        edit_files = edit_project.discover(repo_path, after["sha"], edit_contract)
+        edit_errors = edit_project.check_contract(edit_files, edit_contract)
     findings_by_rule = {rule_id: [] for rule_id in STATIC_RULES}
     transition_hits = []
     for failure in failures:
@@ -346,6 +351,24 @@ def run_static_job(repo, package, phase, ruleset_path=None, baseline_path=None,
                                 details={"regressions": len(rule_findings),
                                          **({"expected_transitions": sorted(set(transition_hits))}
                                             if rule_id == "P04" and transition_hits else {})}))
+    if edit_contract:
+        items.append(_rule_item(
+            ruleset, "P19", "violated" if edit_errors else "passed",
+            findings=edit_errors,
+            checks=[{"ok": not edit_errors,
+                     "detail": ("edit-project contract matches the reviewed lock" if not edit_errors
+                                else "%d edit-project contract mismatch(es)" % len(edit_errors))}],
+            details={"contracts": 1, "contract": edit_contract["name"],
+                     "header": edit_contract["header"],
+                     "format_version": edit_contract["format"]["version"],
+                     "failures": len(edit_errors)},
+        ))
+    else:
+        items.append(_rule_item(
+            ruleset, "P19", "passed",
+            checks=[{"ok": True, "detail": "no edit-project contract declared for this package"}],
+            details={"contracts": 0},
+        ))
 
     # P12: public tree scan.
     if config["flags"]["public_context"]:
@@ -417,6 +440,14 @@ def run_static_job(repo, package, phase, ruleset_path=None, baseline_path=None,
     }
     if package == "ir":
         extra["audit"]["protocol"] = profile["protocol"]
+    if edit_contract:
+        extra["audit"]["edit_project"] = {
+            "name": edit_contract["name"],
+            "format_version": edit_contract["format"]["version"],
+            "api": list(edit_contract["api"]),
+            "cmake_option": edit_contract["cmake_option"],
+            "target": edit_contract["target"],
+        }
     return build_report(
         tool_name=TOOL_NAME, tool_version=__version__, job="static", phase=phase,
         package=package, repo=profile["repo"], candidate_sha=after["sha"],
