@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .ir_protocol import HEADERS, valid_contract
 from .paths import DEFAULT_BASELINE, DEFAULT_RULESET
 from .report import sha256_bytes, sha256_file
 
@@ -186,6 +187,10 @@ def load_ruleset(path=None, baseline=None):
         peer_data, peer_raw = _read_json(peer_path, "PEER_EXPORTS_MISSING", "peer exports snapshot")
         validate_peer_exports(data, peer_data)
         peer_sha = sha256_bytes(peer_raw)
+    if "ir" in data["repositories"]:
+        ir_exports = peer_data.get("packages", {}).get("ir", {}).get("exports", [])
+        if sorted(ir_exports) != list(HEADERS):
+            raise RulesetError("PEER_EXPORTS_INVALID", "missing or mismatched standalone IR exports")
     return Ruleset(ruleset_path, data, ruleset_sha, baseline_path, baseline_data, baseline_sha,
                    peer_path, peer_data, peer_sha)
 
@@ -259,6 +264,13 @@ def validate_ruleset_data(data, baseline):
         if pkg not in data["allowed"] and pkg not in data["caller_only"]:
             raise RulesetError("RULESET_INVALID",
                                "registered package %s is absent from allowed/caller_only" % pkg)
+    if "ir" in registry:
+        ir = registry["ir"]
+        if (data["allowed"].get("ir") != [] or ir.get("has_native_code") is not True
+                or ir.get("product_type") != "library" or ir.get("baseline_package") is not False
+                or ir.get("public_context") is not True or ir.get("repo") != "quirewise-ir"
+                or not valid_contract(ir.get("protocol"))):
+            raise RulesetError("RULESET_INVALID", "invalid standalone IR profile or protocol lock")
     baseline_packages = {name for name, profile in registry.items()
                          if profile.get("baseline_package")}
     baseline_keys = set(baseline)

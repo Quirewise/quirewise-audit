@@ -42,6 +42,29 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 Install `jsonschema` to exercise the schema-validation tests; without it the schema checks are still available as fail-closed `2` results and the schema-only tests are skipped.
 
+## Standalone IR preview
+
+Use the native library profile for an independent IR checkout.
+
+```sh
+./qw-check plan --package ir --phase merge
+./qw-check check --package ir --repo ../quirewise-ir --out reports/ir-static
+./qw-check cleanliness --package ir --candidate ../quirewise-ir --base HEAD~1 --out reports/ir-clean
+./qw-check runtime --package ir --candidate ../quirewise-ir --out reports/ir-runtime
+```
+
+The static job reads the candidate Git commit. It checks the QuirewiseIr
+package version, Quirewise::Ir target, reviewed headers, ABI, QWIR and QWB
+versions and frozen fixture digests under P04. Update these reviewed inputs
+together when changing the protocol. Runtime checks require both codecs,
+the frozen-vector and interchange tests, memory tests, and installed C and
+C++ consumers. The preview has no Quirewise dependencies and is absent from
+the product runtime and integration locks. Registration applies public-tree
+checks without publishing the library.
+
+The corpus command still accepts Core IR v1 JSON with `--ir`. QWIR text and
+QWB binary fixtures belong to the standalone native package checks.
+
 ## Exit codes and verdicts
 
 Every command returns a machine-readable `report.json` and a short `summary.md`; checks also print one public-safe summary line and limited findings to stdout.

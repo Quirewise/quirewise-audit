@@ -220,6 +220,15 @@ def check_tests(junit):
     return [case.get('name') for case in ran]
 
 
+def require_ir_tests(tests):
+    required = {'quirewise_ir_' + name + '_test' for name in (
+        'core', 'transaction', 'memory', 'text', 'binary', 'interchange', 'io_memory', 'vector', 'cpp')}
+    required.add('quirewise_ir_install_consumer')
+    missing = sorted(required - set(tests))
+    if missing:
+        raise RuntimeError('Missing IR regressions: ' + ', '.join(missing))
+
+
 def verdict(result, leaks, errors):
     """Missing inputs or invalid diagnostics make a run incomplete before anything else."""
     if 'error' in result or errors or result.get('fixture_errors'):
@@ -295,6 +304,8 @@ def audit(name, candidate, out, scratch, result, cc, policy=None, lock=None):
                    '--timeout', '240', '--parallel', '2', '--output-junit', junit], env=env)
     result['ctest_exit'] = test.returncode
     result['tests'] = check_tests(junit)
+    if name == 'ir':
+        require_ir_tests(result['tests'])
     if name == 'pdf-sdk':
         if 'quirewise_pdf_view_leak_test' not in result['tests']:
             raise RuntimeError('PDF open/close regression did not run')

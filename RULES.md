@@ -29,6 +29,17 @@ The reviewed ruleset is `src/quirewise_check/data/ruleset.json`. Its canonical S
 
 `P06` is deliberately listed with `enforced: false`: it is not silently treated as a pass. `P05` advertises its partial coverage explicitly. Rules that are not in `enforced` are not included in the required job rule sets.
 
+## Standalone IR
+
+The independent IR library is outside the historical baseline and the
+product dependency locks. Its trusted profile requires native checks and
+an empty allowed dependency set. P04 verifies the package and target,
+reviewed header set, ABI, text and binary versions and the two tracked
+fixture digests. These are source checks. P08 requires the actual codec,
+interchange, vector, allocation, transaction, C++ and installation tests.
+A missing required test is incomplete. The legacy corpus schema remains
+IR v1 JSON. Registration does not authorize distribution.
+
 ## Trusted repository profile and phases
 
 The `repositories` table in the ruleset maps each package to:

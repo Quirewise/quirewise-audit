@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "quirewise-check-ruleset",
-  "version": "2026.12.19",
+  "version": "2026.12.19.1",
   "description": "Quirewise merge, release and dependency upgrade checks for the published libraries, SDK and command line tools.",
   "phases": [
     "merge",
@@ -207,7 +207,8 @@
       "av1",
       "hevc"
     ],
-    "pixel": []
+    "pixel": [],
+    "ir": []
   },
   "external": [
     "pdg"
@@ -494,6 +495,22 @@
       "baseline_package": false,
       "public_context": true
     },
+    "ir": {
+      "repo": "quirewise-ir",
+      "product_type": "library",
+      "visibility": "public",
+      "has_native_code": true,
+      "baseline_package": false,
+      "public_context": true,
+      "protocol": {
+        "package_version": "0.1.0",
+        "abi": 1,
+        "qwir": "0.1",
+        "qwb": "0.1",
+        "qwir_sha256": "0bf49e3bac571582a2750568c7130ebcec0c2a1899088d360e83e54df1b18838",
+        "qwb_sha256": "8b5da83797a9aa5e7b2d443e9e39da57f496f028eb3a769386f5054f135d9673"
+      }
+    },
     "pixel": {
       "repo": "quirewise-pixel",
       "product_type": "library",
@@ -679,7 +696,7 @@
         "release",
         "dependency-upgrade"
       ],
-      "summary": "Dependencies must stay inside the reviewed allowed matrix; cycles, forbidden directions, escapes, inline C inclusion and missing headers used by consumers fail; codec and lower-level repositories must not depend on Image, PDF, SDK or CLI, and feature libraries must not depend on products."
+      "summary": "Dependencies must stay inside the reviewed allowed matrix; cycles, forbidden directions, escapes, inline C inclusion and missing headers used by consumers fail; codec and lower-level repositories must not depend on Image, PDF, SDK or CLI, and feature libraries must not depend on products. Standalone IR must match its package, ABI, header and protocol locks."
     },
     {
       "id": "P05",

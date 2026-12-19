@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Public header exports of standalone packages, pinned to the source revisions in the integration lock.",
+  "note": "Public header exports of standalone packages, pinned to reviewed source revisions. Standalone IR is outside the product integration lock.",
   "packages": {
     "av1": {
       "repo": "quirewise-av1",
@@ -21,6 +21,15 @@
       "sha": "a944ee126a9b3731a747c650b748d4020ea22aba",
       "exports": [
         "quirewise/hevc/hevc.h"
+      ]
+    },
+    "ir": {
+      "repo": "quirewise-ir",
+      "sha": "b848a7a2a2f353e1c91a40c8661eb59f9313f7f5",
+      "exports": [
+        "quirewise/ir/binary.h",
+        "quirewise/ir/ir.h",
+        "quirewise/ir/text.h"
       ]
     },
     "jxl": {

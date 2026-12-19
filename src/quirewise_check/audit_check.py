@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from . import TOOL_NAME, __version__
-from . import audit_engine
+from . import audit_engine, ir_protocol
 from .config import config_exit_code, config_findings, report_config, resolve_config
 from .leaks import LeakScanError, scan_repo_tree
 from .report import (
@@ -322,6 +322,9 @@ def run_static_job(repo, package, phase, ruleset_path=None, baseline_path=None,
     after_map[package] = after
     result = audit_engine.compare(before_map, after_map, policy)
     failures = result["failures"]
+    if package == "ir":
+        files = ir_protocol.discover(repo_path, after["sha"])
+        failures.extend(ir_protocol.check_contract(files, after["exports"], profile["protocol"]))
     findings_by_rule = {rule_id: [] for rule_id in STATIC_RULES}
     transition_hits = []
     for failure in failures:
@@ -412,6 +415,8 @@ def run_static_job(repo, package, phase, ruleset_path=None, baseline_path=None,
             "edges": result["edges"],
         },
     }
+    if package == "ir":
+        extra["audit"]["protocol"] = profile["protocol"]
     return build_report(
         tool_name=TOOL_NAME, tool_version=__version__, job="static", phase=phase,
         package=package, repo=profile["repo"], candidate_sha=after["sha"],
