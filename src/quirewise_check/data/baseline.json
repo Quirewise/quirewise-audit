@@ -1105,583 +1105,8 @@
     "sha": "7c849e08e35ddcbb9fac0043a31df4f221175173"
   },
   "image": {
-    "domains": {
-      "image": {
-        "links": [
-          "bzip2",
-          "ccitt",
-          "core",
-          "deflate",
-          "heif",
-          "jp2",
-          "jpeg",
-          "jxl",
-          "lzma",
-          "pixel",
-          "png",
-          "tiff",
-          "types",
-          "webp"
-        ],
-        "uses": [
-          "quirewise/bzip2/bzip2.h",
-          "quirewise/ccitt/ccitt.h",
-          "quirewise/core/core.h",
-          "quirewise/deflate/deflate.h",
-          "quirewise/heif/heif.h",
-          "quirewise/jp2/jp2.h",
-          "quirewise/jpeg/jpeg.h",
-          "quirewise/jxl/jxl.h",
-          "quirewise/lzma/lzma.h",
-          "quirewise/pixel/pixel.h",
-          "quirewise/png/png.h",
-          "quirewise/tiff/tiff.h",
-          "quirewise/types/page.h",
-          "quirewise/types/status.h",
-          "quirewise/webp/webp.h"
-        ]
-      }
-    },
-    "exports": [
-      "quirewise/image/image.h",
-      "quirewise/image/pixels.h"
-    ],
-    "files": 140,
-    "imports": [
-      {
-        "domain": "image",
-        "header": "quirewise/core/core.h",
-        "line": 25,
-        "owner": "core",
-        "path": "include/quirewise/image/image.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 201,
-        "owner": "types",
-        "path": "include/quirewise/image/pixels.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/page.h",
-        "line": 26,
-        "owner": "types",
-        "path": "src/adapters/adapters.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/heif/heif.h",
-        "line": 35,
-        "owner": "heif",
-        "path": "src/adapters/heif_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jp2/jp2.h",
-        "line": 10,
-        "owner": "jp2",
-        "path": "src/adapters/jp2_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jpeg/jpeg.h",
-        "line": 15,
-        "owner": "jpeg",
-        "path": "src/adapters/jpeg_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jxl/jxl.h",
-        "line": 30,
-        "owner": "jxl",
-        "path": "src/adapters/jxl_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/png/png.h",
-        "line": 21,
-        "owner": "png",
-        "path": "src/adapters/png_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/tiff/tiff.h",
-        "line": 35,
-        "owner": "tiff",
-        "path": "src/adapters/tiff_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/tiff/tiff.h",
-        "line": 14,
-        "owner": "tiff",
-        "path": "src/adapters/tiff_adapter.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/webp/webp.h",
-        "line": 29,
-        "owner": "webp",
-        "path": "src/adapters/webp_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/page.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/core/page_document.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jpeg/jpeg.h",
-        "line": 2,
-        "owner": "jpeg",
-        "path": "src/formats/dicom/dcm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jp2/jp2.h",
-        "line": 3,
-        "owner": "jp2",
-        "path": "src/formats/dicom/dcm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 6,
-        "owner": "types",
-        "path": "src/formats/dicom/dcm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 4,
-        "owner": "deflate",
-        "path": "src/formats/exr/exr_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 5,
-        "owner": "types",
-        "path": "src/formats/exr/exr_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 19,
-        "owner": "deflate",
-        "path": "src/formats/exr/exr_dwa.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 7,
-        "owner": "deflate",
-        "path": "src/formats/exr/exr_piz.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/image/icns_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 2,
-        "owner": "types",
-        "path": "src/formats/image/optional_codec_stubs.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 3,
-        "owner": "deflate",
-        "path": "src/formats/image/xcf_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 7,
-        "owner": "types",
-        "path": "src/formats/misc/avs_mtv_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/ccitt/ccitt.h",
-        "line": 7,
-        "owner": "ccitt",
-        "path": "src/formats/misc/cals_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 8,
-        "owner": "types",
-        "path": "src/formats/misc/cals_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/misc/dds_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 9,
-        "owner": "types",
-        "path": "src/formats/misc/dib_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 8,
-        "owner": "types",
-        "path": "src/formats/misc/dpx_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 11,
-        "owner": "types",
-        "path": "src/formats/misc/fits_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 5,
-        "owner": "types",
-        "path": "src/formats/misc/icon_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jpeg/jpeg.h",
-        "line": 11,
-        "owner": "jpeg",
-        "path": "src/formats/misc/jng_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 13,
-        "owner": "types",
-        "path": "src/formats/misc/jng_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 3,
-        "owner": "deflate",
-        "path": "src/formats/misc/mat_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/misc/mat_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 3,
-        "owner": "deflate",
-        "path": "src/formats/misc/miff_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/lzma/lzma.h",
-        "line": 4,
-        "owner": "lzma",
-        "path": "src/formats/misc/miff_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/bzip2/bzip2.h",
-        "line": 5,
-        "owner": "bzip2",
-        "path": "src/formats/misc/miff_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 6,
-        "owner": "types",
-        "path": "src/formats/misc/miff_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 5,
-        "owner": "types",
-        "path": "src/formats/misc/mng_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 3,
-        "owner": "types",
-        "path": "src/formats/misc/otb_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 8,
-        "owner": "types",
-        "path": "src/formats/misc/palm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 3,
-        "owner": "types",
-        "path": "src/formats/misc/pcx_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 3,
-        "owner": "types",
-        "path": "src/formats/misc/pfm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 7,
-        "owner": "types",
-        "path": "src/formats/misc/ras_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/misc/sgi_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 9,
-        "owner": "types",
-        "path": "src/formats/misc/sixel_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 8,
-        "owner": "types",
-        "path": "src/formats/misc/txt_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 9,
-        "owner": "types",
-        "path": "src/formats/misc/vicar_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 3,
-        "owner": "types",
-        "path": "src/formats/misc/viff_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/misc/wbmp_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/misc/xbm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/misc/xpm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 8,
-        "owner": "types",
-        "path": "src/formats/misc/xwd_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/pnm/pnm_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/deflate/deflate.h",
-        "line": 6,
-        "owner": "deflate",
-        "path": "src/formats/psd/psb_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 7,
-        "owner": "types",
-        "path": "src/formats/psd/psb_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/formats/qoi/qoi_codec.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/pixel/pixel.h",
-        "line": 12,
-        "owner": "pixel",
-        "path": "src/image_pixel_adapter.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/page.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/internal/image_internal.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 5,
-        "owner": "types",
-        "path": "src/internal/image_internal.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 57,
-        "owner": "types",
-        "path": "src/internal/image_pixel_adapter.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 6,
-        "owner": "types",
-        "path": "src/processing/image_processing.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/processing/scan_advanced_geometry.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/processing/scan_geometry.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 4,
-        "owner": "types",
-        "path": "src/processing/scan_tone.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/core/core.h",
-        "line": 15,
-        "owner": "core",
-        "path": "src/provider/image_provider.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/jpeg/jpeg.h",
-        "line": 15,
-        "owner": "jpeg",
-        "path": "src/reader/image_decode.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 16,
-        "owner": "types",
-        "path": "src/reader/image_reader.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/core/core.h",
-        "line": 27,
-        "owner": "core",
-        "path": "src/registry/image_registry.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/page.h",
-        "line": 29,
-        "owner": "types",
-        "path": "src/registry/image_registry.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 30,
-        "owner": "types",
-        "path": "src/registry/image_registry.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/png/png.h",
-        "line": 33,
-        "owner": "png",
-        "path": "src/sequence/image_pages.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/page.h",
-        "line": 59,
-        "owner": "types",
-        "path": "src/sequence/image_sequence.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/types/status.h",
-        "line": 60,
-        "owner": "types",
-        "path": "src/sequence/image_sequence.h"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/webp/webp.h",
-        "line": 31,
-        "owner": "webp",
-        "path": "src/sequence/image_webp_animation.c"
-      },
-      {
-        "domain": "image",
-        "header": "quirewise/png/png.h",
-        "line": 34,
-        "owner": "png",
-        "path": "src/writer/image_encode.c"
-      }
-    ],
-    "issues": {},
+    "sha": "1f0f155588a0e5f9db6ee516b5343186c041014c",
+    "files": 143,
     "large": {
       "src/formats/apng/apng_codec.c": [
         845,
@@ -1728,7 +1153,592 @@
         44161
       ]
     },
-    "sha": "f3a2991786a69d61ba040ac4b753a3c97ceb41dd"
+    "exports": [
+      "quirewise/image/image.h",
+      "quirewise/image/image_ir.h",
+      "quirewise/image/pixels.h"
+    ],
+    "domains": {
+      "image": {
+        "links": [
+          "bzip2",
+          "ccitt",
+          "core",
+          "deflate",
+          "heif",
+          "ir",
+          "jp2",
+          "jpeg",
+          "jxl",
+          "lzma",
+          "pixel",
+          "png",
+          "tiff",
+          "types",
+          "webp"
+        ],
+        "uses": [
+          "quirewise/bzip2/bzip2.h",
+          "quirewise/ccitt/ccitt.h",
+          "quirewise/core/core.h",
+          "quirewise/deflate/deflate.h",
+          "quirewise/heif/heif.h",
+          "quirewise/ir/ir.h",
+          "quirewise/jp2/jp2.h",
+          "quirewise/jpeg/jpeg.h",
+          "quirewise/jxl/jxl.h",
+          "quirewise/lzma/lzma.h",
+          "quirewise/pixel/pixel.h",
+          "quirewise/png/png.h",
+          "quirewise/tiff/tiff.h",
+          "quirewise/types/page.h",
+          "quirewise/types/status.h",
+          "quirewise/webp/webp.h"
+        ]
+      }
+    },
+    "issues": {},
+    "imports": [
+      {
+        "domain": "image",
+        "owner": "core",
+        "header": "quirewise/core/core.h",
+        "path": "include/quirewise/image/image.h",
+        "line": 25
+      },
+      {
+        "domain": "image",
+        "owner": "ir",
+        "header": "quirewise/ir/ir.h",
+        "path": "include/quirewise/image/image_ir.h",
+        "line": 136
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "include/quirewise/image/pixels.h",
+        "line": 201
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/page.h",
+        "path": "src/adapters/adapters.h",
+        "line": 26
+      },
+      {
+        "domain": "image",
+        "owner": "heif",
+        "header": "quirewise/heif/heif.h",
+        "path": "src/adapters/heif_adapter.c",
+        "line": 35
+      },
+      {
+        "domain": "image",
+        "owner": "jp2",
+        "header": "quirewise/jp2/jp2.h",
+        "path": "src/adapters/jp2_adapter.c",
+        "line": 10
+      },
+      {
+        "domain": "image",
+        "owner": "jpeg",
+        "header": "quirewise/jpeg/jpeg.h",
+        "path": "src/adapters/jpeg_adapter.c",
+        "line": 15
+      },
+      {
+        "domain": "image",
+        "owner": "jxl",
+        "header": "quirewise/jxl/jxl.h",
+        "path": "src/adapters/jxl_adapter.c",
+        "line": 30
+      },
+      {
+        "domain": "image",
+        "owner": "png",
+        "header": "quirewise/png/png.h",
+        "path": "src/adapters/png_adapter.c",
+        "line": 21
+      },
+      {
+        "domain": "image",
+        "owner": "tiff",
+        "header": "quirewise/tiff/tiff.h",
+        "path": "src/adapters/tiff_adapter.c",
+        "line": 35
+      },
+      {
+        "domain": "image",
+        "owner": "tiff",
+        "header": "quirewise/tiff/tiff.h",
+        "path": "src/adapters/tiff_adapter.h",
+        "line": 14
+      },
+      {
+        "domain": "image",
+        "owner": "webp",
+        "header": "quirewise/webp/webp.h",
+        "path": "src/adapters/webp_adapter.c",
+        "line": 29
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/page.h",
+        "path": "src/core/page_document.h",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "jpeg",
+        "header": "quirewise/jpeg/jpeg.h",
+        "path": "src/formats/dicom/dcm_codec.c",
+        "line": 2
+      },
+      {
+        "domain": "image",
+        "owner": "jp2",
+        "header": "quirewise/jp2/jp2.h",
+        "path": "src/formats/dicom/dcm_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/dicom/dcm_codec.c",
+        "line": 6
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/exr/exr_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/exr/exr_codec.c",
+        "line": 5
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/exr/exr_dwa.c",
+        "line": 19
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/exr/exr_piz.c",
+        "line": 7
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/image/icns_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/image/optional_codec_stubs.c",
+        "line": 2
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/image/xcf_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/avs_mtv_codec.c",
+        "line": 7
+      },
+      {
+        "domain": "image",
+        "owner": "ccitt",
+        "header": "quirewise/ccitt/ccitt.h",
+        "path": "src/formats/misc/cals_codec.c",
+        "line": 7
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/cals_codec.c",
+        "line": 8
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/dds_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/dib_codec.c",
+        "line": 9
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/dpx_codec.c",
+        "line": 8
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/fits_codec.c",
+        "line": 11
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/icon_codec.c",
+        "line": 5
+      },
+      {
+        "domain": "image",
+        "owner": "jpeg",
+        "header": "quirewise/jpeg/jpeg.h",
+        "path": "src/formats/misc/jng_codec.c",
+        "line": 11
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/jng_codec.c",
+        "line": 13
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/misc/mat_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/mat_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/misc/miff_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "lzma",
+        "header": "quirewise/lzma/lzma.h",
+        "path": "src/formats/misc/miff_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "bzip2",
+        "header": "quirewise/bzip2/bzip2.h",
+        "path": "src/formats/misc/miff_codec.c",
+        "line": 5
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/miff_codec.c",
+        "line": 6
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/mng_codec.c",
+        "line": 5
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/otb_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/palm_codec.c",
+        "line": 8
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/pcx_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/pfm_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/ras_codec.c",
+        "line": 7
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/sgi_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/sixel_codec.c",
+        "line": 9
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/txt_codec.c",
+        "line": 8
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/vicar_codec.c",
+        "line": 9
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/viff_codec.c",
+        "line": 3
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/wbmp_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/xbm_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/xpm_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/misc/xwd_codec.c",
+        "line": 8
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/pnm/pnm_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "deflate",
+        "header": "quirewise/deflate/deflate.h",
+        "path": "src/formats/psd/psb_codec.c",
+        "line": 6
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/psd/psb_codec.c",
+        "line": 7
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/formats/qoi/qoi_codec.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "pixel",
+        "header": "quirewise/pixel/pixel.h",
+        "path": "src/image_pixel_adapter.c",
+        "line": 12
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/page.h",
+        "path": "src/internal/image_internal.h",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/internal/image_internal.h",
+        "line": 5
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/internal/image_pixel_adapter.h",
+        "line": 57
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/processing/image_processing.c",
+        "line": 6
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/processing/scan_advanced_geometry.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/processing/scan_geometry.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/processing/scan_tone.c",
+        "line": 4
+      },
+      {
+        "domain": "image",
+        "owner": "core",
+        "header": "quirewise/core/core.h",
+        "path": "src/provider/image_provider.c",
+        "line": 15
+      },
+      {
+        "domain": "image",
+        "owner": "jpeg",
+        "header": "quirewise/jpeg/jpeg.h",
+        "path": "src/reader/image_decode.c",
+        "line": 15
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/reader/image_reader.h",
+        "line": 16
+      },
+      {
+        "domain": "image",
+        "owner": "core",
+        "header": "quirewise/core/core.h",
+        "path": "src/registry/image_registry.h",
+        "line": 27
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/page.h",
+        "path": "src/registry/image_registry.h",
+        "line": 29
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/registry/image_registry.h",
+        "line": 30
+      },
+      {
+        "domain": "image",
+        "owner": "png",
+        "header": "quirewise/png/png.h",
+        "path": "src/sequence/image_pages.c",
+        "line": 33
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/page.h",
+        "path": "src/sequence/image_sequence.h",
+        "line": 59
+      },
+      {
+        "domain": "image",
+        "owner": "types",
+        "header": "quirewise/types/status.h",
+        "path": "src/sequence/image_sequence.h",
+        "line": 60
+      },
+      {
+        "domain": "image",
+        "owner": "webp",
+        "header": "quirewise/webp/webp.h",
+        "path": "src/sequence/image_webp_animation.c",
+        "line": 31
+      },
+      {
+        "domain": "image",
+        "owner": "png",
+        "header": "quirewise/png/png.h",
+        "path": "src/writer/image_encode.c",
+        "line": 34
+      }
+    ]
   },
   "jbig2": {
     "domains": {

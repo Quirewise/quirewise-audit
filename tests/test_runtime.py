@@ -19,7 +19,7 @@ from quirewise_check.runtime import (
 RULESET = load_ruleset()
 POLICY = RULESET.policy()
 PACKAGES, CALLERS = audit_engine.packages(POLICY)
-LOCKED = set(PACKAGES) | {"av1", "heif", "hevc", "jxl", "pixel", "tiff", "webp"}
+LOCKED = set(PACKAGES) | {"av1", "heif", "hevc", "jxl", "pixel", "tiff", "webp", "ir", "image-sdk"}
 
 try:
     import xml.etree.ElementTree as _ET

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Public header exports of standalone packages, pinned to the source revisions in the integration lock.",
+  "note": "Reviewed public exports snapshot for registered non-baseline repositories. Refresh with scripts/refresh_peer_exports.py when peer public headers change; the gate binds this snapshot SHA together with the ruleset.",
   "packages": {
     "av1": {
       "repo": "quirewise-av1",
@@ -21,6 +21,15 @@
       "sha": "a944ee126a9b3731a747c650b748d4020ea22aba",
       "exports": [
         "quirewise/hevc/hevc.h"
+      ]
+    },
+    "ir": {
+      "repo": "quirewise-ir",
+      "sha": "7d16b1da12b2d6447624787eef590e53a4c90a1d",
+      "exports": [
+        "quirewise/ir/binary.h",
+        "quirewise/ir/ir.h",
+        "quirewise/ir/text.h"
       ]
     },
     "jxl": {
@@ -49,6 +58,13 @@
       "sha": "f02caac59504f9b7f7f194beb75a094b153658cb",
       "exports": [
         "quirewise/webp/webp.h"
+      ]
+    },
+    "image-sdk": {
+      "repo": "quirewise-image-sdk",
+      "sha": "9fca67619174ed94f624aad463fa885c9d9cd879",
+      "exports": [
+        "quirewise/image_sdk/qwi.h"
       ]
     }
   }

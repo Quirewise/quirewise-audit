@@ -8,4 +8,4 @@ report.
 from __future__ import annotations
 
 TOOL_NAME = "quirewise-check"
-__version__ = "1.0.0"
+__version__ = "1.0.1"

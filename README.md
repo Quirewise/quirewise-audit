@@ -42,6 +42,31 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 Install `jsonschema` to exercise the schema-validation tests; without it the schema checks are still available as fail-closed `2` results and the schema-only tests are skipped.
 
+## Standalone IR preview
+
+Use the native library profile for an independent IR checkout.
+
+```sh
+./qw-check plan --package ir --phase merge
+./qw-check check --package ir --repo ../quirewise-ir --out reports/ir-static
+./qw-check cleanliness --package ir --candidate ../quirewise-ir --base HEAD~1 --out reports/ir-clean
+./qw-check runtime --package ir --candidate ../quirewise-ir --out reports/ir-runtime
+```
+
+The static job reads the candidate Git commit. It checks the QuirewiseIr
+package version, Quirewise::Ir target, reviewed headers, ABI, QWIR and QWB
+versions and frozen fixture digests under P04. Update these reviewed inputs
+together when changing the protocol. Runtime checks require both codecs,
+the frozen-vector and interchange tests, memory tests, and installed C and
+C++ consumers. IR remains a non-baseline library with no dependencies of its
+own, but it is now a reviewed transitive dependency of the optional PDF/Image
+dialects and of the public Image SDK, so its commit is pinned in
+`runtime-lock.json` and `integration.json`; the reverse direction stays
+forbidden.
+
+The corpus command still accepts Core IR v1 JSON with `--ir`. QWIR text and
+QWB binary fixtures belong to the standalone native package checks.
+
 ## Exit codes and verdicts
 
 Every command returns a machine-readable `report.json` and a short `summary.md`; checks also print one public-safe summary line and limited findings to stdout.
@@ -60,7 +85,7 @@ The ruleset has three public tiers plus local-only process rules that never ente
 
 | Tier | Control | Enforcement |
 | --- | --- | --- |
-| Universal mandatory | Reviewed public ruleset | Cannot be disabled or downgraded by a repository; P01-P05, P10, P11, P12, P13, P14, P17. |
+| Universal mandatory | Reviewed public ruleset | Cannot be disabled or downgraded by a repository; P01-P05, P10, P11, P12, P13, P14, P17, P19. |
 | Conditional mandatory | Trusted repository profile, product type and phase | Enabled by the registry/ruleset (native code, corpus, capability, SDK release, dependency upgrade). Missing environment or evidence is `2`. |
 | Optional | Caller configuration | Only registered optional checks (`performance-observation`, `extended-samples`) may be `error`, `warn` or `off`. The effective configuration is recorded and optional outcomes never change mandatory conclusions. |
 | Local-only | Maintainer process | Not part of the remote gate and never inspected by public CI. |
@@ -103,15 +128,24 @@ Required jobs for the pilot product (`quirewise-pdf-sdk`, native SDK):
 
 ## Standalone repositories and peer exports
 
-The baseline snapshot contains the 25 established public repositories. Repositories onboarded after that snapshot (`av1`, `hevc`, `webp`, `jxl`, `tiff`, `heif`, `pixel`) are registered in the trusted registry with `baseline_package: false`; they do not extend the historical baseline. Their dependency direction is declared in `allowed` (for example `tiff -> ccitt, deflate, jpeg, types`, `heif -> av1, hevc`, and `image -> pixel, heif, webp, jxl, tiff, av1, hevc` once the adapters are integrated; the new codec/pixel repositories have no reverse dependency on Image, PDF, SDK or CLI).
+The baseline snapshot contains the 25 established public repositories. Repositories onboarded after that snapshot (`av1`, `hevc`, `webp`, `jxl`, `tiff`, `heif`, `pixel`, `ir`, and the public SDK `image-sdk`) are registered in the trusted registry with `baseline_package: false`; they do not extend the historical baseline. Their dependency direction is declared in `allowed` (for example `tiff -> ccitt, deflate, jpeg, types`, `heif -> av1, hevc`, optional dialects `image`/`pdf` -> `ir`, and `image-sdk` native component -> `image`, `ir`, `pixel`; the codec, pixel and IR repositories have no reverse dependency on Image, PDF, SDK or CLI). `image-sdk` maps its `native/` component to domain `image_sdk`, and the optional `Quirewise::ImageIr` target aliases to `image` for dependency accounting.
 
 Header checks between a snapshot repository and a non-baseline peer use `peer-exports.json`, a reviewed public exports snapshot keyed by package and commit SHA. If a header used from a peer is absent from that snapshot, the check reports a `MISSING` regression. Refresh the snapshot after peer public headers change:
 
 ```sh
-PYTHONPATH=src python3 scripts/refresh_peer_exports.py --root ../libraries
+PYTHONPATH=src python3 scripts/refresh_peer_exports.py --root ../../libraries --root ../../products
+# targeted refresh (preserves the other reviewed entries):
+PYTHONPATH=src python3 scripts/refresh_peer_exports.py \
+  --root ../../libraries --root ../../products --package image-sdk
 ```
 
 The snapshot SHA is recorded in every report and bound by the gate to the pinned tool commit. New peer repositories must be registered and added to this snapshot before they can be used as dependencies.
+
+### Edit-project, dialect and reviewed-overage locks
+
+- **P19 edit-project contract**: a package in the trusted registry may declare an `edit_project` lock (`pdf` currently locks `pdf-edit-project`). The static job reads the declared public header and top-level `CMakeLists.txt` from the candidate Git commit and verifies the reviewed API names, opt-in CMake option defaulting to `OFF`, `Quirewise::PdfEdit`-style target alias, wire magic/version/header/footer/event sizes/endian marker/max events/max size and stable error-code macros. Any format/API drift fails until both the code and the reviewed `ruleset.json` lock are updated together. Packages without a declared contract pass P19 with `contracts: 0`; the check never executes the candidate binary.
+- **Reviewed overages**: `overage_allowances` records explicit, per-path line/byte caps for the new edit-project and new-product files that intentionally exceed the standard P01 thresholds (for example the PDF edit sources/tests and `image-sdk/native/src/qwi_project.c`). An allowance only raises that path's cap to the reviewed value; unlisted new large files and future growth beyond the cap still fail. The established `baseline.json` remains historical data and is not refreshed automatically; a reviewed per-package baseline refresh (such as adding the `ImageIr` public header to the Image baseline exports) is a separate documented change.
+- **Optional IR dialect targets**: `audit_engine` recognizes `<target>_ir`/`<target>_edit` targets and ignores self-links; `image` and `pdf` may link `ir` only in their optional dialect paths. IR itself remains a leaf package.
 
 ### Expected transitions (annotations, not exemptions)
 
@@ -126,7 +160,7 @@ Coordinated cross-repository migrations can temporarily produce findings that ar
 ## Known limits
 
 - The structural engine reads tracked Git objects only; it does not evaluate arbitrary CMake or macros and does not inspect uncommitted working-tree changes. Use `--candidate`/`--base` commits.
-- With an explicit `--base`, the per-path ceiling is `max(threshold, base file size)`; tightening a threshold therefore does not flag an unchanged historical file. To evaluate the current tree against a new threshold, run in baseline mode (no `--base`) or refresh the reviewed baseline explicitly after review. GJ01 uses baseline mode for this reason.
+- With an explicit `--base`, the per-path ceiling is `max(threshold, base file size, reviewed overage allowance)`; tightening a threshold therefore does not flag an unchanged historical file. To evaluate the current tree against a new threshold, run in baseline mode (no `--base`) or refresh the reviewed baseline explicitly after review. GJ01 uses baseline mode for this reason.
 - `cleanliness` requires Clang 18 and CMake on Linux (or an equivalent environment). A missing compiler, failed configuration, syntax error or empty analysis is `2`, not a pass.
 - `runtime` requires Linux GCC with LeakSanitizer. Missing detector/fixtures, failed build, empty test run or missing required PDF/Office regression is `2`; detected leaks and failing tests are `1`. It does not measure peak memory or out-of-bounds errors.
 - Capability and corpus checks validate artefacts and declared evidence, not the format semantics behind them.
